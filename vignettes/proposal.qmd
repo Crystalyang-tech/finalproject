@@ -1,27 +1,39 @@
+---
+title: "Final Project Proposal"
+bibliography: refs.bib
+---
+
 Addressed to: BST260 Teaching Team, Fall 2026
 
 # Project overview
 
-For my final project, I plan to write two vignettes using two different datasets. The first will describe firearm law records from the RAND database. The second will describe firearm mortality rates from the CDC. I will analyze each dataset separately and focus on patterns in the data. 
+For my final project, I want to explore two datasets related to firearms in the United States. One contains firearm law records from RAND, and the other contains firearm mortality data from the CDC. I plan to write a separate vignette for each dataset and explore the patterns I find.
 
-#Topic 1 :
+# Topic 1: Restrictive and permissive firearm laws
 
-**Research question:** Do the proportions of restrictive and permissive firearm law records differ across law classes in the RAND dataset?
+Previous research has looked at how different states adopt firearm laws [@Clark2022]. After learning about the RAND dataset, I became interested in whether certain types of firearm laws are more likely to be restrictive or permissive. I also want to see if these patterns have changed over time.
 
-- Unit of analysis: One firearm law record.
-- Population: Firearm law records included in the RAND database.
-- Exposure: Law.Class; Effective.Date.Year will be used to describe changes over time.
-- Outcome: Effect, a categorical variable that identifies a record as restrictive or permissive.
-- Missing data: I will exclude records missing Law.Class or Effect from the proportion comparisons. I will exclude records missing Effective.Date.Year from the time trend analysis.
-- Confounders: I will not adjust for confounders because this is a descriptive analysis and will not estimate the causal effect of laws.
+**Research question:** Do the proportions of restrictive and permissive firearm law records differ across law classes?
+
+- **Unit of analysis:** One firearm law record.
+- **Population:** All firearm law records included in the RAND dataset.
+- **Exposure:** I will use `Law.Class` as a categorical variable to compare different types of laws. I will also use `Effective.Date.Year` as a numerical variable to explore changes over time. Records with missing values will be removed from the relevant analysis.
+- **Outcome:** `Effect` is a categorical variable. I will focus on restrictive and permissive records and exclude missing values and other categories.
+- **Confounders:** State and year may be related to the types of firearm laws adopted. However, I will not adjust for confounders because I am more interested in describing the patterns in the data than explaining what causes them.
 
 # Topic 2: Firearm mortality by state and year
 
-**Research question:** How did firearm death rates vary across states and over time from 2014 through 2024?
+Previous studies have explored firearm mortality across states in the United States [@Goldstick2019]. Since the CDC dataset includes more recent years, I want to see how firearm death rates have changed over time and how much they differ across states.
 
-- Unit of analysis: One location in one year.
-- Population: Locations included in the dataset from 2014 through 2024.
-- Exposure: Year and location, used to describe differences over time and across locations.
-- Outcome: Death.Rate, a continuous variable.
-- Missing data: I will check for missing values and exclude records missing the year, location, or death rate from the relevant analyses.
-- Confounders: I will not adjust for confounders because this analysis will describe patterns and will not try to explain their causes.
+**Research question:** How did firearm death rates vary across states and over time from 2014 to 2024?
+
+- **Unit of analysis:** One state in one year.
+- **Population:** U.S. states included in the CDC dataset between 2014 and 2024.
+- **Exposure:** I will treat year as a numerical variable and location as a categorical variable. Records with missing years or locations will be excluded.
+- **Outcome:** `Death.Rate` is a continuous variable representing the firearm death rate. I will exclude records with missing death rates.
+- **Confounders:** Factors such as socioeconomic conditions, population demographics, and firearm ownership may be related to firearm death rates. Since this project is descriptive, I will not adjust for these factors or draw causal conclusions.
+
+# References
+
+::: {#refs}
+:::
