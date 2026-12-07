@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>proposal • finalproject</title>
+<title>Final Project Proposal • finalproject</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="proposal_files/libs/quarto-html/popper.min.js"></script><script src="proposal_files/libs/quarto-html/tippy.umd.min.js"></script><link href="proposal_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="proposal_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="proposal">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Final Project Proposal">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,9 +35,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="../articles/proposal.html">UNKNOWN TITLE</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="../articles/proposal.html">Final Project Proposal</a></li>
+    <li><a class="dropdown-item" href="../articles/Topic1_code.html">Topic1</a></li>
+    <li><a class="dropdown-item" href="../articles/Topic2_code.html">Topic2</a></li>
   </ul>
 </li>
       </ul>
@@ -55,7 +55,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1></h1>
+      <h1>Final Project Proposal</h1>
 
 
 
@@ -72,27 +72,214 @@
     <p>Addressed to: BST260 Teaching Team, Fall 2026</p>
 <section class="section level2"><h2 id="project-overview">Project overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
 </h2>
-<p>For my final project, I plan to write two vignettes using two different datasets. The first will describe firearm law records from the RAND database. The second will describe firearm mortality rates from the CDC. I will analyze each dataset separately and focus on patterns in the data.</p>
-<p>#Topic 1 :</p>
-<p><strong>Research question:</strong> Do the proportions of restrictive and permissive firearm law records differ across law classes in the RAND dataset?</p>
-<ul>
-<li>Unit of analysis: One firearm law record.</li>
-<li>Population: Firearm law records included in the RAND database.</li>
-<li>Exposure: Law.Class; Effective.Date.Year will be used to describe changes over time.</li>
-<li>Outcome: Effect, a categorical variable that identifies a record as restrictive or permissive.</li>
-<li>Missing data: I will exclude records missing Law.Class or Effect from the proportion comparisons. I will exclude records missing Effective.Date.Year from the time trend analysis.</li>
-<li>Confounders: I will not adjust for confounders because this is a descriptive analysis and will not estimate the causal effect of laws.</li>
-</ul></section><section class="section level2"><h2 id="topic-2-firearm-mortality-by-state-and-year">Topic 2: Firearm mortality by state and year<a class="anchor" aria-label="anchor" href="#topic-2-firearm-mortality-by-state-and-year"></a>
+<p>For my final project, I want to explore two datasets about firearms in the United States. One contains firearm law records from RAND, and the other contains firearm mortality rates from the CDC. I plan to write a separate vignette for each dataset. Both analyses are descriptive.</p>
+</section><section class="section level2"><h2 id="topic-1-changes-in-firearm-legislation">Topic 1: Changes in firearm legislation<a class="anchor" aria-label="anchor" href="#topic-1-changes-in-firearm-legislation"></a>
 </h2>
-<p><strong>Research question:</strong> How did firearm death rates vary across states and over time from 2014 through 2024?</p>
-<ul>
-<li>Unit of analysis: One location in one year.</li>
-<li>Population: Locations included in the dataset from 2014 through 2024.</li>
-<li>Exposure: Year and location, used to describe differences over time and across locations.</li>
-<li>Outcome: Death.Rate, a continuous variable.</li>
-<li>Missing data: I will check for missing values and exclude records missing the year, location, or death rate from the relevant analyses.</li>
-<li>Confounders: I will not adjust for confounders because this analysis will describe patterns and will not try to explain their causes.</li>
-</ul></section><script id="quarto-html-after-body" type="application/javascript">
+<section class="level2"><h3 id="background">Background<a class="anchor" aria-label="anchor" href="#background"></a>
+</h3>
+<p>Previous studies have looked at how states adopt firearm laws and how adoption patterns change over time <span class="citation" data-cites="Clark2022 Clark2024">(<a href="#ref-Clark2022" role="doc-biblioref">Clark et al. 2022</a>, <a href="#ref-Clark2024" role="doc-biblioref">2024</a>)</span>. When I first looked at the RAND data, I noticed that some law classes had mostly restrictive records and others had mostly permissive records. I want to see how those patterns vary by decade and by how the law was changed.</p>
+</section><section class="level2"><h3 id="research-question">Research question<a class="anchor" aria-label="anchor" href="#research-question"></a>
+</h3>
+<p>How did restrictive and permissive firearm law records vary by law class, decade, and type of legislative change from 1980 to 2019?</p>
+</section><section class="level2"><h3 id="data-and-preliminary-results">Data and preliminary results<a class="anchor" aria-label="anchor" href="#data-and-preliminary-results"></a>
+</h3>
+<p>I am using <code>gunleg</code> from the course package, which comes from the <a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">RAND State Firearm Law Database</a>. Each row is one firearm law record. The full dataset contains 1,902 records across 20 law classes. I picked the five classes with the most records in the full dataset before filtering by year.</p>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Law class</th>
+<th style="text-align: right;">Permissive</th>
+<th style="text-align: right;">Restrictive</th>
+<th style="text-align: right;">Total</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Minimum age</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">378</td>
+</tr>
+<tr class="even">
+<td>Background checks</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">265</td>
+</tr>
+<tr class="odd">
+<td>Prohibited possessor</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">242</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="even">
+<td>Firearm sales restrictions</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">159</td>
+</tr>
+<tr class="odd">
+<td>Carrying a concealed weapon (CCW)</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">142</td>
+</tr>
+</tbody>
+</table>
+<p>The first four classes had more restrictive records, while CCW had more permissive records. I limited the analysis to 1980–2019 to compare four complete decades. In those five classes and four decades, I found 867 restrictive or permissive records. Two permissive records had “See note” as their change type. After dropping those two records, I had 865 records for all four models.</p>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Type of legislative change</th>
+<th style="text-align: right;">Permissive</th>
+<th style="text-align: right;">Restrictive</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Implement</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">647</td>
+</tr>
+<tr class="even">
+<td>Modify</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">131</td>
+</tr>
+<tr class="odd">
+<td>Repeal</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>83</strong></td>
+<td style="text-align: right;"><strong>782</strong></td>
+</tr>
+</tbody>
+</table>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Decade</th>
+<th style="text-align: right;">Permissive</th>
+<th style="text-align: right;">Restrictive</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1980s</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td>1990s</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">542</td>
+</tr>
+<tr class="odd">
+<td>2000s</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr class="even">
+<td>2010s</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">131</td>
+</tr>
+</tbody>
+</table></section><section class="level2"><h3 id="analysis-plan-and-limitations">Analysis plan and limitations<a class="anchor" aria-label="anchor" href="#analysis-plan-and-limitations"></a>
+</h3>
+<p>I will use logistic regression with <code>Effect</code> as the outcome, coded 1 for restrictive and 0 for permissive. My predictors are <code>Law.Class</code>, decade grouped from <code>Effective.Date.Year</code>, and <code>Type.of.Change</code>. I have tried four models in my exploratory work:</p>
+<ol type="1">
+<li>Law class only</li>
+<li>Law class and decade</li>
+<li>Law class, decade, and change type</li>
+<li>Law class and change type</li>
+</ol>
+<p>For the final vignette, I will compare all four models using AIC and use likelihood-ratio tests for nested models. In particular, I will compare models 3 and 4 to see what decade adds after accounting for law class and change type. I will report odds ratios and 95% confidence intervals. Some groups have very few records, so their estimates may be unstable. Records from the same state may also be related, which could make the usual confidence intervals too narrow. I will describe patterns among the recorded changes and limit my conclusions to the classes and years I studied.</p>
+</section></section><section class="section level2"><h2 id="topic-2-firearm-mortality-by-state-and-year">Topic 2: Firearm mortality by state and year<a class="anchor" aria-label="anchor" href="#topic-2-firearm-mortality-by-state-and-year"></a>
+</h2>
+<section class="level2"><h3 id="background-1">Background<a class="anchor" aria-label="anchor" href="#background-1"></a>
+</h3>
+<p>Goldstick and colleagues studied how firearm mortality trends differed across states, and Rees and colleagues looked at trends and disparities through 2021 <span class="citation" data-cites="Goldstick2019 Rees2022">(<a href="#ref-Goldstick2019" role="doc-biblioref">Goldstick et al. 2019</a>; <a href="#ref-Rees2022" role="doc-biblioref">Rees et al. 2022</a>)</span>. I want to use the more recent CDC data to see how rates changed after 2021 and how much the trends differed across locations.</p>
+</section><section class="level2"><h3 id="research-question-1">Research question<a class="anchor" aria-label="anchor" href="#research-question-1"></a>
+</h3>
+<p>How did age-adjusted firearm mortality rates change from 2014 to 2024 after accounting for differences across states and D.C.?</p>
+</section><section class="level2"><h3 id="data-and-preliminary-results-1">Data and preliminary results<a class="anchor" aria-label="anchor" href="#data-and-preliminary-results-1"></a>
+</h3>
+<p>I am using <code>cdcfiremort</code> from the course package, which comes from the <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">CDC’s Stats of the States firearm mortality data</a>. The original dataset has 612 observations from 2005 and 2014–2024. I left out 2005 so that the analysis uses consecutive years. That leaves 561 observations, one for each of the 50 states and D.C. in each of 11 years, with no missing values. The outcome is <code>Death.Rate</code>, the age-adjusted firearm mortality rate per 100,000 people. I use <code>YEAR</code> for time and <code>Location</code> to group repeated measurements.</p>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Year</th>
+<th style="text-align: right;">Mean age-adjusted rate per 100,000</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>2014</td>
+<td style="text-align: right;">11.45</td>
+</tr>
+<tr class="even">
+<td>2015</td>
+<td style="text-align: right;">12.46</td>
+</tr>
+<tr class="odd">
+<td>2016</td>
+<td style="text-align: right;">13.07</td>
+</tr>
+<tr class="even">
+<td>2017</td>
+<td style="text-align: right;">13.54</td>
+</tr>
+<tr class="odd">
+<td>2018</td>
+<td style="text-align: right;">13.45</td>
+</tr>
+<tr class="even">
+<td>2019</td>
+<td style="text-align: right;">13.52</td>
+</tr>
+<tr class="odd">
+<td>2020</td>
+<td style="text-align: right;">15.27</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td style="text-align: right;">16.52</td>
+</tr>
+<tr class="odd">
+<td>2022</td>
+<td style="text-align: right;">15.78</td>
+</tr>
+<tr class="even">
+<td>2023</td>
+<td style="text-align: right;">15.51</td>
+</tr>
+<tr class="odd">
+<td>2024</td>
+<td style="text-align: right;">14.61</td>
+</tr>
+</tbody>
+</table>
+<p>I gave each location equal weight when calculating the yearly means. These values describe the average across locations. The mean peaked in 2021 and fell through 2024, when it was still above its 2014 level.</p>
+</section><section class="level2"><h3 id="analysis-plan-and-limitations-1">Analysis plan and limitations<a class="anchor" aria-label="anchor" href="#analysis-plan-and-limitations-1"></a>
+</h3>
+<p>I have tried mixed-effects models to account for repeated observations within each location. A random intercept lets each location have its own baseline rate in 2014. A random slope lets its trend differ from the overall trend. I will compare a linear time trend, a quadratic trend that can bend, and a model that treats year as a category. I will also compare a constant residual variance with a <code>varPower</code> model that lets residual variability change with the fitted rate.</p>
+<p>For the final vignette, I will compare model fit and look at residual-versus-fitted plots, normal Q–Q plots, and the autocorrelation function (ACF) of the within-location residuals. I will use fitted trends and plots of selected states to describe the changes. The models do not adjust for factors such as socioeconomic conditions or firearm ownership, so I will interpret the results as descriptive.</p>
+</section></section><section class="section level2"><h2 id="ai-use">AI use<a class="anchor" aria-label="anchor" href="#ai-use"></a>
+</h2>
+<p>I used ChatGPT to revise the wording, organize the proposal, check the preliminary counts and rates against the course data.</p>
+</section><section class="section level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Clark2022" class="csl-entry" role="listitem">
+Clark, Duncan A., James Macinko, and Maurizio Porfiri. 2022. <span>“What Factors Drive State Firearm Law Adoption? An Application of Exponential-Family Random Graph Models.”</span> <em>Social Science &amp; Medicine</em> 305: 115103. <a href="https://doi.org/10.1016/j.socscimed.2022.115103" class="external-link">https://doi.org/10.1016/j.socscimed.2022.115103</a>.
+</div>
+<div id="ref-Clark2024" class="csl-entry" role="listitem">
+Clark, Duncan A., James Macinko, and Maurizio Porfiri. 2024. <span>“Modeling State Firearm Law Adoption Using Temporal Network Models.”</span> <em>The Milbank Quarterly</em> 102 (1): 97–121. <a href="https://doi.org/10.1111/1468-0009.12677" class="external-link">https://doi.org/10.1111/1468-0009.12677</a>.
+</div>
+<div id="ref-Goldstick2019" class="csl-entry" role="listitem">
+Goldstick, Jason E., April Zeoli, Christina Mair, and Rebecca M. Cunningham. 2019. <span>“<span>US</span> Firearm-Related Mortality: National, State, and Population Trends, 1999–2017.”</span> <em>Health Affairs</em> 38 (10): 1646–52. <a href="https://doi.org/10.1377/hlthaff.2019.00258" class="external-link">https://doi.org/10.1377/hlthaff.2019.00258</a>.
+</div>
+<div id="ref-Rees2022" class="csl-entry" role="listitem">
+Rees, Chris A., Michael C. Monuteaux, Isabella Steidley, et al. 2022. <span>“Trends and Disparities in Firearm Fatalities in the <span>United States</span>, 1990–2021.”</span> <em>JAMA Network Open</em> 5 (11): e2244221. <a href="https://doi.org/10.1001/jamanetworkopen.2022.44221" class="external-link">https://doi.org/10.1001/jamanetworkopen.2022.44221</a>.
+</div>
+</div>
+</section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -175,7 +362,8 @@
       }
     }
   });
-  </script></main>
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
