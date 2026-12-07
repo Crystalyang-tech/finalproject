@@ -1,0 +1,147 @@
+---
+title: "Topic1"
+format: html
+editor: visual
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+if (file.exists("data/gunleg.rda")) {
+  load("data/gunleg.rda")
+} else {
+  load("../data/gunleg.rda")
+}
+table(gunleg$Effect, useNA = "ifany")
+gunleg |>
+  count(Law.Class, sort = TRUE)
+```
+
+```{r}
+table(gunleg$Law.Class, gunleg$Effect)
+```
+
+```{r}
+ggplot(gunleg, aes(Law.Class, fill = Effect)) +
+  geom_bar() +
+  coord_flip()
+```
+
+```{r}
+ggplot(gunleg, aes(Law.Class, fill = Effect)) +
+  geom_bar(position = "fill") +
+  coord_flip() +
+  labs(x = "Law Class", y = "Proportion")
+position = "fill"
+```
+
+```{r}
+range(gunleg$Effective.Date.Year, na.rm = TRUE)
+gunleg |>
+  count(Effective.Date.Year)
+```
+
+```{r}
+gunleg |>
+  mutate(Decade = floor(Effective.Date.Year / 10) * 10) |>
+  ggplot(aes(Decade, fill = Effect)) +
+  geom_bar() +
+  labs(x = "Decade", y = "Number of Records")
+```
+
+```{r}
+top5 <- gunleg |>
+  count(Law.Class, sort = TRUE) |>
+  slice_head(n = 5)
+
+gunleg_sub <- gunleg |>
+  filter(Law.Class %in% top5$Law.Class,
+         Effective.Date.Year >= 1980,
+         Effective.Date.Year <= 2019) |>
+  mutate(Decade = floor(Effective.Date.Year / 10) * 10)
+table(gunleg_sub$Law.Class, gunleg_sub$Decade)
+```
+
+```{r}
+ggplot(gunleg_sub, aes(factor(Decade), fill = Effect)) +
+  geom_bar(position = "fill") +
+  facet_wrap(~Law.Class) +
+  labs(x = "Decade", y = "Proportion")
+```
+
+```{r}
+table(gunleg$Type.of.Change, gunleg$Effect)
+```
+
+```{r}
+gunleg_sub <- gunleg_sub |>
+  filter(Effect %in% c("Restrictive", "Permissive")) |>
+  mutate(
+    Restrictive = as.integer(Effect == "Restrictive"),
+    Period = factor(Decade)
+  )
+```
+
+```{r}
+m1 <- glm(Restrictive ~ Law.Class,
+          family = binomial,
+          data = gunleg_sub)
+
+summary(m1)
+```
+
+```{r}
+exp(coef(m1))
+exp(confint.default(m1))
+```
+
+```{r}
+table(gunleg_sub$Type.of.Change, gunleg_sub$Effect)
+gunleg_model <- gunleg_sub |>
+  filter(Type.of.Change %in% c("Implement", "Modify", "Repeal"))
+```
+
+```{r}
+m1 <- glm(Restrictive ~ Law.Class,
+          family = binomial,
+          data = gunleg_model)
+
+m2 <- glm(Restrictive ~ Law.Class + Period,
+          family = binomial,
+          data = gunleg_model)
+
+m3 <- glm(Restrictive ~ Law.Class + Period + Type.of.Change,
+          family = binomial,
+          data = gunleg_model)
+anova(m1, m2, m3, test = "Chisq")
+AIC(m1, m2, m3)
+```
+
+```{r}
+summary(m3)
+```
+
+```{r}
+drop1(m3, test = "Chisq")
+```
+
+```{r}
+table(gunleg_model$Period, gunleg_model$Type.of.Change)
+ggplot(gunleg_model, aes(Period, fill = Type.of.Change)) +
+  geom_bar(position = "fill") +
+  labs(y = "Proportion")
+```
+
+```{r}
+m4 <- glm(Restrictive ~ Law.Class + Type.of.Change,
+          family = binomial,
+          data = gunleg_model)
+
+summary(m4)
+AIC(m1, m2, m3, m4)
+```
+
+```{r}
+anova(m4, m3, test = "Chisq")
+```

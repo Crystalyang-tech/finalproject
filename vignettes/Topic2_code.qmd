@@ -1,0 +1,176 @@
+---
+title: "Topic2"
+format: html
+editor: visual
+---
+
+```{r}
+if (file.exists("data/cdcfiremort.rda")) {
+  load("data/cdcfiremort.rda")
+} else {
+  load("../data/cdcfiremort.rda")
+}
+head(cdcfiremort)
+names(cdcfiremort)
+summary(cdcfiremort)
+```
+
+```{r}
+table(cdcfiremort$YEAR)
+table(cdcfiremort$Location)
+colSums(is.na(cdcfiremort))
+```
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+firemort <- cdcfiremort |>
+  filter(YEAR >= 2014, YEAR <= 2024,
+         !is.na(Death.Rate),
+         !is.na(Location),
+         Location != "") |>
+  mutate(Location = factor(Location))
+ggplot(firemort,
+       aes(YEAR, Death.Rate, group = Location)) +
+  geom_line(alpha = 0.4) +
+  labs(x = "Year",
+       y = "Firearm deaths per 100,000 population")
+```
+
+```{r}
+firemort |>
+  group_by(YEAR) |>
+  summarise(Mean.Rate = mean(Death.Rate)) |>
+  ggplot(aes(YEAR, Mean.Rate)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 2014:2024) +
+  labs(x = "Year",
+       y = "Mean state-level mortality rate") +
+  theme_bw()
+```
+
+```{r}
+firemort <- firemort |>
+  mutate(Time = YEAR - 2014)
+
+fit1 <- lm(Death.Rate ~ Time, data = firemort)
+
+summary(fit1)
+```
+
+```{r}
+fit2 <- lm(Death.Rate ~ Time + I(Time^2),
+           data = firemort)
+
+summary(fit2)
+```
+
+```{r}
+anova(fit1, fit2)
+
+AIC(fit1, fit2)
+```
+
+```{r}
+library(nlme)
+
+fit3 <- lme(Death.Rate ~ Time,
+            random = ~ 1 | Location,
+            data = firemort,
+            method = "ML")
+
+summary(fit3)
+```
+
+```{r}
+fit4 <- lme(Death.Rate ~ Time,
+            random = ~ Time | Location,
+            data = firemort,
+            method = "ML")
+
+summary(fit4)
+```
+
+```{r}
+anova(fit3, fit4)
+
+AIC(fit1, fit2, fit3, fit4)
+```
+
+```{r}
+fit5 <- lme(Death.Rate ~ Time + I(Time^2),
+            random = ~ Time | Location,
+            data = firemort,
+            method = "ML")
+
+summary(fit5)
+```
+
+```{r}
+anova(fit4, fit5)
+
+AIC(fit1, fit2, fit3, fit4, fit5)
+```
+
+```{r}
+VarCorr(fit4)
+```
+
+```{r}
+plot(fit5)
+```
+
+```{r}
+qqnorm(resid(fit5, type = "normalized"))
+qqline(resid(fit5, type = "normalized"))
+```
+
+```{r}
+plot(ACF(fit5, resType = "normalized"))
+```
+
+```{r}
+fit6 <- update(fit5,
+               weights = varPower(form = ~ fitted(.)))
+
+summary(fit6)
+```
+
+```{r}
+anova(fit5, fit6)
+
+AIC(fit1, fit2, fit3, fit4, fit5, fit6)
+```
+
+```{r}
+plot(fit6)
+```
+
+```{r}
+qqnorm(resid(fit6, type = "normalized"))
+qqline(resid(fit6, type = "normalized"))
+```
+
+```{r}
+plot(ACF(fit6, resType = "normalized"))
+```
+
+```{r}
+fit7 <- update(fit6,
+               fixed = Death.Rate ~ factor(YEAR))
+
+anova(fit6, fit7)
+
+AIC(fit6, fit7)
+```
+
+```{r}
+plot(fit7)
+
+qqnorm(resid(fit7, type = "normalized"))
+qqline(resid(fit7, type = "normalized"))
+
+plot(ACF(fit7, resType = "normalized"))
+```
