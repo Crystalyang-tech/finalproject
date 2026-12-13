@@ -72,11 +72,12 @@
 
     <section class="level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>I noticed that the RAND database had a lot of restrictive firearm law records in the 1990s. I wanted to find out which years and types of laws accounted for that pattern. I then asked whether the number of restrictive records in 1994 was unusually high compared with the five years before it, and how the timing fit with the Brady Act.</p>
+<p>While reviewing the RAND firearm law data, I noticed a sharp increase in restrictive records in the 1990s. A closer look showed that 1994 stood out even within that decade. This led to a comparison with the five years before 1994 and a review of which handgun records mention the Brady Act.</p>
+<p><strong>Research question.</strong> How did restrictive and permissive firearm law records change from 1980 to 2019, particularly around the implementation of the Brady Act in 1994?</p>
 </section><section class="level2"><h2 id="data-preparation">Data Preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
 </h2>
-<p>I used the RAND State Firearm Law Database <span class="citation" data-cites="Hoch2026">(<a href="#ref-Hoch2026" role="doc-biblioref">Hoch et al., 2026</a>)</span>. I first found the five categories with the most records in the full database. Then I looked at records in those categories that took effect from 1980 to 2019. A single law can appear in more than one row, so I count records throughout. I kept rows labeled restrictive or permissive that introduced, changed, or repealed a law.</p>
-<p>The database has 1,902 records. I used 865 in the analysis. The change-type filter excluded 2 permissive records marked “See note.”</p>
+<p>The analysis uses the RAND State Firearm Law Database <span class="citation" data-cites="Hoch2026">(<a href="#ref-Hoch2026" role="doc-biblioref">Hoch et al., 2026</a>)</span>. It covers the five most common law categories in the database and includes records that took effect from 1980 to 2019. A single law can appear in several rows, so the totals refer to records. The analysis includes records coded as restrictive or permissive that introduced, modified, or repealed a rule.</p>
+<p>Of the 1,902 records in the database, 865 met the criteria. The change-type filter excluded 2 permissive records marked “See note.”</p>
 </section><section class="level2"><h2 id="exploratory-analysis">Exploratory Analysis<a class="anchor" aria-label="anchor" href="#exploratory-analysis"></a>
 </h2>
 <div class="cell">
@@ -91,7 +92,7 @@ Figure 1: Effect distribution in the five largest law classes in the full datas
 </div>
 </div>
 </div>
-<p>Minimum-age laws had the most records (378), followed by background checks (265). Most records in both categories were restrictive. Concealed carry looked different: 117 of its 142 records were permissive. Since the categories had different mixes, I looked at how the records were spread across years.</p>
+<p>After selecting the five largest law categories, we compared their restrictive and permissive records in the full dataset. The plot shows that minimum-age laws had the most records (378), followed by background checks (265). Most records in both categories were restrictive. For concealed carry, 117 of 142 records were permissive. Since the mix differs by category, an increase in one category could change the overall share of restrictive records. To see when that shift might have happened, we looked at the counts by year.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-annual" class="quarto-float quarto-figure quarto-figure-center">
@@ -104,10 +105,12 @@ Figure 2: Annual record counts from 1980 to 2019. The dashed line marks 1994.
 </div>
 </div>
 </div>
-<p>Of the 865 records, 574 came from the 1990s. Of those, 542 were restrictive. The biggest jump was from 18 records in 1993 to 372 in 1994. The count dropped to 20 in 1995 and rose again to 76 in 1998. I looked more closely at 1994 to see which categories made up the peak.</p>
+<p>The annual plot shows that 574 of the 865 records came from the 1990s, including 542 restrictive records. The count rose from 18 in 1993 to 372 in 1994. It fell to 20 in 1995 and rose again to 76 in 1998. The jump and drop around 1994 prompted a closer look at what changed in federal firearm policy that year.</p>
 </section><section class="level2"><h2 id="historical-context-and-further-analysis">Historical Context and Further Analysis<a class="anchor" aria-label="anchor" href="#historical-context-and-further-analysis"></a>
 </h2>
-<p>Congress passed the Brady Act in 1993, and its first requirements took effect in 1994. RAND reports that 27 states added both background checks and waiting periods. Five more added background checks alone <span class="citation" data-cites="Smart2024">(<a href="#ref-Smart2024" role="doc-biblioref">Smart et al., 2024, pp. 163, 227</a>)</span>. I compared 1989–1993, 1994, and 1995–1999. For the two five-year groups, I used records per year so I could compare them directly with 1994.</p>
+<p>To understand why 1994 stood out, we looked at what changed in firearm policy around that year. Congress passed the Brady Handgun Violence Prevention Act in 1993. The law is named for James Brady, President Ronald Reagan’s press secretary, who was shot in the 1981 assassination attempt on Reagan <span class="citation" data-cites="GAO1996Brady">(<a href="#ref-GAO1996Brady" role="doc-biblioref">U.S. General Accounting Office, 1996</a>)</span>.</p>
+<p>The temporary rules took effect on February 28, 1994. They required federally licensed dealers to request a background check before selling a handgun to determine whether the buyer could legally buy it. Where the federal waiting period applied, dealers generally had to wait five business days unless local law enforcement cleared the sale sooner. RAND reports that 27 states added both background checks and waiting periods and five others added background checks alone. On November 30, 1998, the federal five-day waiting period ended and the National Instant Criminal Background Check System (NICS) began operating <span class="citation" data-cites="GAO1996Brady Smart2024 FBINICS">(<a href="#ref-FBINICS" role="doc-biblioref">Federal Bureau of Investigation, n.d.</a>; <a href="#ref-Smart2024" role="doc-biblioref">Smart et al., 2024, pp. 163, 227</a>; <a href="#ref-GAO1996Brady" role="doc-biblioref">U.S. General Accounting Office, 1996</a>)</span>.</p>
+<p>The RAND records are grouped by the year a rule took effect, so 1994 is the main year to check for the first Brady requirements. The next graph shows how much background checks and other categories contributed to the spike. It compares the 1994 counts with annual averages for 1989–1993 and 1995–1999.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-class" class="quarto-float quarto-figure quarto-figure-center">
@@ -120,7 +123,7 @@ Figure 3: Average annual record counts by law class around initial Brady Act im
 </div>
 </div>
 </div>
-<p>Background checks went from about 4 records per year before 1994 to 60 in 1994, then averaged 15 per year from 1995 to 1999. Minimum-age laws (187 records) and sales restrictions (103) made up most of the 1994 peak. The increase in background-check records fits the timing of the Brady Act. The graph also shows why it would be hard to link the whole jump to that one law.</p>
+<p>Background checks rose from about 4 records per year before 1994 to 60 in 1994, then averaged 15 per year from 1995 to 1999. Minimum-age laws (187 records) and sales restrictions (103) made up most of the 1994 peak. The rise in background-check records coincided with the first Brady Act requirements. The category counts show where the increase came from. To see whether the records themselves were more often restrictive in 1994, we compared the restrictive share across the same three periods.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-share" class="quarto-float quarto-figure quarto-figure-center">
@@ -133,7 +136,7 @@ Figure 4: Restrictive shares with pointwise 95% Wilson intervals under an indep
 </div>
 </div>
 </div>
-<p>About 88% of records were restrictive before 1994, compared with 98% in 1994 and 86% afterward. The 95% confidence interval for 1994 was about 96% to 99%. The calculation treats each record as independent. Several records can come from the same law or state, so the actual uncertainty may be greater.</p>
+<p>About 88% of records were restrictive before 1994, compared with 98% in 1994 and 86% afterward. The 95% confidence interval for 1994 was about 96% to 99%. The calculation treats each record as independent. Several records can come from the same law or state, so the actual uncertainty may be greater. The next table breaks down the records by type of change to show whether the 1994 peak mainly came from new rules, modifications, or repeals.</p>
 <div class="cell">
 <div id="tbl-windows" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -181,26 +184,26 @@ Table 1: Record counts and change types around 1994.
 </figure>
 </div>
 </div>
-<p>In 1994, 349 of 372 records were for new rules taking effect. From 1995 to 1999, there were more changes to existing rules (74) than new rules taking effect (51). This difference is why I included change type in the regression.</p>
-<p>I also checked the original database notes for 1994 records about background checks and waiting periods that covered handguns, including records that covered both handguns and long guns. Waiting periods were outside the five categories used in the main analysis, so I went back to the full database for this check.</p>
+<p>New rules accounted for 349 of the 372 records in 1994. From 1995 to 1999, modifications were more common than new rules (74 compared with 51). With so many new-rule records in 1994, the notes provide a way to check which handgun entries mention the Brady Act.</p>
+<p>A separate review used the full database to find 1994 background-check and waiting-period records that covered handguns. It included rules that also covered long guns. Waiting periods are outside the five law categories in the main analysis.</p>
 <ul>
 <li>
 <strong>Background checks:</strong> 52 of 60 records mention Brady. Of those, 51 are entries for the same federal dealer background-check rule across the 50 states and DC. The other is an Arizona state entry whose note also mentions Brady.</li>
 <li>
 <strong>Waiting periods:</strong> 16 of 21 records mention Brady. That includes permissive records from Arizona and Idaho, where the notes say the interim federal waiting period stopped applying after the states introduced instant checks. The other five waiting-period entries cite the same federal section as the restrictive waiting-period entries, but their notes do not name Brady.</li>
 </ul>
-<p>These notes give a direct link between many of the background-check and waiting-period records and the Brady Act. They also show why the 1994 bar can be so tall: the database can list the same federal rule once for each jurisdiction.</p>
+<p>The 51 federal background-check entries show how one rule can add a separate record for every state and DC. That helps explain part of the 1994 peak. To measure how unusual the overall restrictive count was, the Poisson test compares it with the rate during the previous five years.</p>
 </section><section class="level2"><h2 id="statistical-analysis">Statistical Analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
 </h2>
 <section class="level3"><h3 id="was-1994-an-unusual-year">Was 1994 an Unusual Year?<a class="anchor" aria-label="anchor" href="#was-1994-an-unusual-year"></a>
 </h3>
-<p>I used a two-sided Poisson test to ask whether the yearly rate of restrictive records in 1994 was higher or lower than in 1989–1993. The null hypothesis was that the yearly rates were the same. The test compares one year with a five-year baseline.</p>
-<p>There were 365 restrictive records in 1994, compared with 16 per year in 1989–1993. The 1994 rate was <strong>22.8 times</strong> the baseline rate (95% CI 17.9–29.4, two-sided <em>p</em> = 2.44e-201). I rejected the equal-rate hypothesis at the 0.05 level. Under the Poisson model, the yearly rate was higher in 1994 than in 1989–1993. From 1995 to 1999, the average fell to 22.4 restrictive records per year.</p>
-<p>The whole 95% interval is above 1, so the Poisson model points to a higher rate in 1994. The range from about 18 to 29 times the baseline shows that the size of the increase is still uncertain. The interval assumes a steady baseline rate and independent records. When one law appears in several rows, the interval may be too narrow. I also chose 1994 after seeing the spike, so this is an exploratory result.</p>
-<p>The very small p-value tells us that a gap this large would be unusual if both periods had the same rate under the model. The test compares two time periods. Other laws and changes in how records were counted could also contribute to the gap. We do not know what the 1994 count would have been without the Brady Act, so the test cannot tell us how much of the increase the Act caused.</p>
+<p>A two-sided Poisson test compares the 1994 count of restrictive records with the annual rate from 1989–1993. The null hypothesis is that the two rates were equal.</p>
+<p>There were 365 restrictive records in 1994, compared with 16 per year in 1989–1993. The 1994 rate was <strong>22.8 times</strong> the baseline rate (95% CI 17.9–29.4, two-sided <em>p</em> = 2.44e-201). The test rejects the equal-rate hypothesis at the 0.05 level. From 1995 to 1999, the average fell to 22.4 restrictive records per year.</p>
+<p>The 95% interval is entirely above 1, which supports a higher rate in 1994 under the Poisson model. The range of about 18 to 29 times the baseline shows how uncertain the size of the increase is. The interval assumes a steady baseline rate and independent records. It may be too narrow when the same law appears in several rows. The test is exploratory because 1994 was chosen after the spike was observed.</p>
+<p>The small p-value shows that a gap this large would be unusual if both periods had the same rate under the model. Other laws and the way records were counted could also contribute to the gap. The test gives no estimate of what the count would have been in 1994 without the Brady Act.</p>
 </section><section class="level3"><h3 id="how-did-the-decades-compare">How Did the Decades Compare?<a class="anchor" aria-label="anchor" href="#how-did-the-decades-compare"></a>
 </h3>
-<p>I used logistic regression to compare records in the same law category and with the same kind of change. The table compares each decade with the 1980s. An odds ratio below 1 means the model estimates lower odds of a record being restrictive.</p>
+<p>The Poisson test focuses on the number of restrictive records in one year. The earlier figures also showed that the mix of law categories and change types varied over time. To see how records were classified across the four decades, the logistic regression compares each decade with the 1980s for records in the same law category and with the same kind of change. An odds ratio below 1 indicates lower estimated odds of a record being restrictive.</p>
 <div class="cell">
 <div id="tbl-odds" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -236,11 +239,11 @@ Table 2: Adjusted odds of a restrictive record by decade, relative to the 1980s
 </figure>
 </div>
 </div>
-<p>The estimates for the 1990s (0.43) and 2010s (0.44) were close. The 95% intervals show how uncertain each estimate is. All three intervals are wide and include 1. In this table, 1 means the same odds as in the 1980s. The intervals are consistent with lower, similar, or higher odds than in the 1980s, even after comparing records in the same category and with the same kind of change. These intervals also assume independent records.</p>
+<p>The estimates for the 1990s (0.43) and 2010s (0.44) were close. The 95% intervals show how uncertain each estimate is. All three intervals are wide and include 1. An odds ratio of 1 means the same odds as in the 1980s. The intervals are consistent with lower, similar, or higher odds than in that decade. These intervals also assume independent records.</p>
 </section></section><section class="level2"><h2 id="discussion-and-limitations">Discussion and Limitations<a class="anchor" aria-label="anchor" href="#discussion-and-limitations"></a>
 </h2>
-<p>1994 stood out because there were many more records and nearly all of them were restrictive. In the next five years, the restrictive share was close to where it had been before 1994, even though there were still more records per year.</p>
-<p>I chose the five biggest categories and picked the years to compare after looking at the data. The counts depend on which laws the database includes and how it dates and labels them. Some groups had few records, and laws in different states can influence each other <span class="citation" data-cites="Clark2022 Clark2024">(<a href="#ref-Clark2022" role="doc-biblioref">Clark et al., 2022</a>, <a href="#ref-Clark2024" role="doc-biblioref">2024</a>)</span>. The Poisson test shows how unusual the peak was under a same-rate model. The Brady Act gives a possible historical explanation, especially for the rise in background-check records. With this design, I cannot tell how much of the peak the Act caused.</p>
+<p>The decade estimates leave room for several interpretations, but the yearly results show a clear spike in the recorded counts. In 1994, there were many more records and nearly all of them were restrictive. In the next five years, the restrictive share was close to where it had been before 1994, even though there were still more records per year.</p>
+<p>The analysis covers the five most common categories, and the comparison years were selected after reviewing the data. The counts depend on which laws the database includes and how it dates and labels them. Some groups had few records, and laws in different states can influence each other <span class="citation" data-cites="Clark2022 Clark2024">(<a href="#ref-Clark2022" role="doc-biblioref">Clark et al., 2022</a>, <a href="#ref-Clark2024" role="doc-biblioref">2024</a>)</span>. The timing and database notes support a link to the Brady Act for some handgun rules. The share of the overall peak attributable to the Act remains uncertain.</p>
 <p><strong>AI Use.</strong> I used ChatGPT to help organize the structure, revise the grammar, and check the R code.</p>
 </section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
@@ -251,11 +254,17 @@ Clark, D. A., Macinko, J., &amp; Porfiri, M. (2022). What factors drive state fi
 <div id="ref-Clark2024" class="csl-entry" role="listitem">
 Clark, D. A., Macinko, J., &amp; Porfiri, M. (2024). Modeling state firearm law adoption using temporal network models. <em>The Milbank Quarterly</em>, <em>102</em>(1), 97–121. <a href="https://doi.org/10.1111/1468-0009.12677" class="external-link">https://doi.org/10.1111/1468-0009.12677</a>
 </div>
+<div id="ref-FBINICS" class="csl-entry" role="listitem">
+Federal Bureau of Investigation. (n.d.). <em>About <span>NICS</span></em>. Retrieved <a href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/nics/about-nics" class="external-link">https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/nics/about-nics</a>
+</div>
 <div id="ref-Hoch2026" class="csl-entry" role="listitem">
 Hoch, E., Nabel, A., Fauerbach, G. W., Morral, A. R., Schell, T. L., &amp; Smucker, S. (2026). <em>Development of the <span>RAND</span> state firearm law database and supporting materials</em> (TL-A243-2-v4). RAND Corporation. <a href="https://doi.org/10.7249/TLA243-2-v4" class="external-link">https://doi.org/10.7249/TLA243-2-v4</a>
 </div>
 <div id="ref-Smart2024" class="csl-entry" role="listitem">
 Smart, R., Morral, A. R., Murphy, J. P., Jose, R., Charbonneau, A., &amp; Smucker, S. (2024). <em>The science of gun policy: A critical synthesis of research evidence on the effects of gun policies in the <span>United States</span></em> (Report RR-A243-9; 4th ed.). RAND Corporation. <a href="https://doi.org/10.7249/RRA243-9" class="external-link">https://doi.org/10.7249/RRA243-9</a>
+</div>
+<div id="ref-GAO1996Brady" class="csl-entry" role="listitem">
+U.S. General Accounting Office. (1996). <em>Gun control: Implementation of the <span>Brady Handgun Violence Prevention Act</span></em> (GAO/GGD-96-22). <a href="https://www.gao.gov/products/ggd-96-22" class="external-link">https://www.gao.gov/products/ggd-96-22</a>
 </div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
