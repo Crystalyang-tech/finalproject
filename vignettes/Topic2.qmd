@@ -1,0 +1,153 @@
+---
+title: "Changes in Firearm Mortality Around the COVID-19 Pandemic"
+author: Crystal Yang
+format: html
+editor: visual
+bibliography: refs.bib
+csl: apa.csl
+vignette: |
+  %\VignetteIndexEntry{Changes in Firearm Mortality Around the COVID-19 Pandemic}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+execute:
+  message: false
+  echo: false
+---
+
+## Introduction
+
+While reviewing the CDC firearm mortality data, I noticed that the average rate across states rose in 2020 and peaked in 2021. Rates then fell, but the downward trend left a question about where they ended up. Had rates returned to their 2019 levels by 2024, and how much did the pattern differ across states?
+
+**Research question.** How did age-adjusted firearm mortality rates change before, during, and following the initial COVID-19 pandemic period from 2014 to 2024, after accounting for differences across states and D.C.?
+
+## Data Preparation
+
+The analysis uses the `cdcfiremort` data from CDC's *Stats of the States* [@NCHSFirearm2026]. Each row gives the age-adjusted firearm mortality rate per 100,000 people for one state or Washington, D.C., in one year. The rates cover firearm deaths of all intents, including homicide and suicide.
+
+```{r}
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(nlme)
+
+data_files <- c("data/cdcfiremort.rda", "../data/cdcfiremort.rda")
+local_data <- data_files[file.exists(data_files)]
+if (length(local_data)) {
+  load(local_data[1])
+} else {
+  data(cdcfiremort, package = "finalproject")
+}
+
+firemort <- cdcfiremort |>
+  filter(between(YEAR, 2014, 2024)) |>
+  mutate(Time = YEAR - 2014, Year = factor(YEAR))
+
+stopifnot(!anyNA(firemort[c("Location", "YEAR", "Death.Rate")]),
+          !anyDuplicated(firemort[c("Location", "YEAR")]),
+          all(table(firemort$Location) == 11),
+          n_distinct(firemort$Location) == 51)
+```
+
+The package also includes 2005, followed by a gap. The analysis uses the consecutive years 2014–2024, with `r nrow(firemort)` observations from all 50 states and D.C. There were no missing rates or duplicate location-year rows in this period. The descriptive average gives each state and D.C. equal weight. A national rate gives more weight to places with more residents.
+
+## Exploratory Analysis
+
+```{r}
+#| label: fig-yearly-mortality
+#| fig-cap: "Age-adjusted firearm mortality by location. The dark line is the average across the 50 states and D.C."
+annual <- firemort |>
+  group_by(YEAR) |>
+  summarise(mean_rate = mean(Death.Rate), .groups = "drop")
+rates <- setNames(annual$mean_rate, annual$YEAR)
+
+ggplot(firemort, aes(YEAR, Death.Rate)) +
+  geom_line(aes(group = Location), alpha = 0.2) +
+  geom_line(data = annual, aes(y = mean_rate), linewidth = 1) +
+  scale_x_continuous(breaks = 2014:2024) +
+  labs(x = "Year", y = "Deaths per 100,000")
+```
+
+The average changed little from 2017 to 2019. It went from `r sprintf("%.2f", rates["2019"])` deaths per 100,000 in 2019 to `r sprintf("%.2f", rates["2021"])` in 2021, an increase of about `r sprintf("%.0f%%", 100 * (rates["2021"] / rates["2019"] - 1))`. By 2024 it had fallen to `r sprintf("%.2f", rates["2024"])`, still above 2019. The light lines show that locations had very different rates, so the next plot checks how widely the rise was shared.
+
+```{r}
+#| label: fig-location-changes
+#| fig-cap: "Firearm mortality in 2021 and 2024 compared with 2019. Each point represents one state or D.C."
+baseline <- firemort |>
+  filter(YEAR == 2019) |>
+  select(Location, baseline = Death.Rate)
+
+changes <- firemort |>
+  filter(YEAR %in% c(2021, 2024)) |>
+  left_join(baseline, by = "Location") |>
+  mutate(change = round(Death.Rate - baseline, 1))
+
+ggplot(changes, aes(baseline, Death.Rate)) +
+  geom_abline(linetype = "dashed") +
+  geom_point(alpha = 0.65) +
+  facet_wrap(~ YEAR) +
+  coord_equal() +
+  labs(x = "2019 deaths per 100,000", y = "Deaths per 100,000")
+```
+
+Points above the dashed line represent locations with a higher rate than in 2019. In 2021, `r sum(changes$YEAR == 2021 & changes$change > 0)` of the 51 locations were above their 2019 rate. In 2024, `r sum(changes$YEAR == 2024 & changes$change > 0)` still were. Mississippi, for example, rose from 24.2 to 33.9 deaths per 100,000 by 2021 and fell to 28.0 in 2024. The rise was widespread, although its size and the recovery varied by location.
+
+## Firearm Mortality Around the Start of COVID-19
+
+The rise in 2020 occurred during the first year of the COVID-19 pandemic. In a national CDC study, the firearm homicide rate rose 34.6% from 2019 to 2020, while the firearm suicide rate changed little overall. The authors suggested that economic and social stress and disruptions to health and social services might have played a role [@Kegler2022].
+
+A separate study compared firearm deaths from April 2020 through December 2021 with the number expected from earlier trends. It found 14.7% more firearm deaths than expected, with firearm homicide accounting for most of the difference [@Lundstrom2023]. The timing is important, though. Weekly death records show that firearm homicide was already rising by October 2019, before the U.S. declared a COVID-19 emergency [@DegliEsposti2025]. The early pandemic may have contributed to a rise that was already underway.
+
+The later decline also fits the national timeline. The national firearm homicide rate fell from 2021 to 2023, while firearm suicide rates changed little over those years [@Curtin2025]. Earlier studies also found differences across states and population groups [@Goldstick2019; @Rees2022]. The rates in this report combine all types of firearm deaths, so the national studies give context for the rise and decline. They cannot tell us which types of deaths drove the change in each state.
+
+The annual plot suggests three periods worth comparing: 2014–2019 before the pandemic, 2020–2021 during its initial years, and 2022–2024 afterward. A single straight line would average over both the rise and the decline. The model estimates each year separately so the rise and decline can be compared directly.
+
+## Statistical Analysis
+
+### How Large Were the Changes?
+
+The same 51 locations appear every year. One mixed-effects regression estimates a separate rate for each year while letting each location have its own starting rate and overall trend. It also allows the amount of unexplained variation to differ with the fitted rate.
+
+The table compares years within the same set of locations. A positive difference means that the estimated rate was higher in the later year. The 95% confidence intervals show how precisely the model estimates each difference.
+
+```{r}
+#| label: tbl-mortality-changes
+#| tbl-cap: "Estimated changes in age-adjusted firearm deaths per 100,000, with 95% confidence intervals."
+model <- lme(Death.Rate ~ Year, data = firemort,
+             random = ~ Time | Location,
+             weights = varPower(form = ~ fitted(.)),
+             method = "ML")
+
+year_rows <- data.frame(Year = factor(c(2019, 2020, 2021, 2024),
+                                     levels = levels(firemort$Year)))
+year_matrix <- model.matrix(~ Year, data = year_rows)
+comparisons <- year_matrix[c(2, 3, 4, 4), ] - year_matrix[c(1, 1, 3, 1), ]
+estimate <- drop(comparisons %*% fixef(model))
+se <- sqrt(diag(comparisons %*% vcov(model) %*% t(comparisons)))
+year_df <- min(model$fixDF$X[-1])
+margin <- qt(0.975, year_df) * se
+
+tibble(
+  Comparison = c("2020 vs. 2019", "2021 vs. 2019",
+                 "2024 vs. 2021", "2024 vs. 2019"),
+  Difference = estimate,
+  `95% CI` = sprintf("%.2f to %.2f", estimate - margin, estimate + margin)
+) |> kable(digits = 2)
+```
+
+The fitted rate was 1.30 deaths per 100,000 higher in 2020 than in 2019 and 2.34 higher in 2021. The model estimates a decline of 0.86 from 2021 to 2024. Even after that decline, the 2024 rate was still estimated to be 1.48 deaths per 100,000 above 2019, with a 95% interval of 0.99 to 1.98. The interval stays above zero, so the fitted model supports a gap in 2024, although its exact size is uncertain.
+
+The confidence intervals depend on how the model handles repeated observations. Some correlation remained among errors from the same location, so the intervals give an approximate measure of uncertainty.
+
+## Discussion and Limitations
+
+Firearm mortality rose early in the pandemic period and fell after 2021. By 2024, the rate was still above 2019 in 38 of the 51 locations. The model found the same pattern after accounting for different starting rates and trends across locations. The decline was uneven, and the average had yet to return to its 2019 level.
+
+The timing makes the pandemic an important part of the explanation to consider. The national firearm homicide trend was already rising before 2020, and the state data do not track changes such as unemployment, access to services, or firearm purchases. The analysis cannot tell how much the pandemic contributed. The rates also combine deaths from different causes. A separate analysis of homicide and suicide would be needed to see which contributed most. Rates in smaller states can be less precise, and the analysis gives each state and D.C. equal weight in the descriptive averages.
+
+**AI Use.** I used ChatGPT to help organize the write-up, revise the wording, and check the R code.
+
+## References
+
+::: {#refs}
+:::

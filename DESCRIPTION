@@ -12,7 +12,7 @@ Description: Provides public health datasets for the BST 260 final project.
     Supports exploratory analyses and project documentation through a package website.
 Depends: R (>= 4.5.0)
 Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, dplyr, ggplot2, tidyr,
-    sandwich, lmtest
+    sandwich, lmtest, nlme
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
