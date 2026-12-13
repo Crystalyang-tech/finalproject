@@ -11,7 +11,8 @@ Description: Provides public health datasets for the BST 260 final project.
     Includes data on waterborne illness, homicide, firearm mortality, and firearm legislation.
     Supports exploratory analyses and project documentation through a package website.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, dplyr, ggplot2, tidyr,
+    sandwich, lmtest
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
