@@ -53,24 +53,32 @@ The package also includes 2005, followed by a gap. The analysis uses the consecu
 
 ```{r}
 #| label: fig-yearly-mortality
-#| fig-cap: "Age-adjusted firearm mortality by location. The dark line is the average across the 50 states and D.C."
+#| fig-cap: "Average age-adjusted firearm mortality across the 50 states and D.C., 2014–2024."
+#| fig-height: 3.8
 annual <- firemort |>
   group_by(YEAR) |>
   summarise(mean_rate = mean(Death.Rate), .groups = "drop")
 rates <- setNames(annual$mean_rate, annual$YEAR)
 
-ggplot(firemort, aes(YEAR, Death.Rate)) +
-  geom_line(aes(group = Location), alpha = 0.2) +
-  geom_line(data = annual, aes(y = mean_rate), linewidth = 1) +
-  scale_x_continuous(breaks = 2014:2024) +
+key_years <- filter(annual, YEAR %in% c(2019, 2021, 2024))
+
+ggplot(annual, aes(YEAR, mean_rate)) +
+  geom_line(linewidth = 1) +
+  geom_point(data = key_years, size = 2.5) +
+  geom_text(data = key_years,
+            aes(label = sprintf("%.2f", mean_rate),
+                vjust = ifelse(YEAR == 2021, -0.8, 1.5))) +
+  scale_x_continuous(breaks = 2014:2024, expand = expansion(add = 0.5)) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
   labs(x = "Year", y = "Deaths per 100,000")
 ```
 
-The average changed little from 2017 to 2019. It went from `r sprintf("%.2f", rates["2019"])` deaths per 100,000 in 2019 to `r sprintf("%.2f", rates["2021"])` in 2021, an increase of about `r sprintf("%.0f%%", 100 * (rates["2021"] / rates["2019"] - 1))`. By 2024 it had fallen to `r sprintf("%.2f", rates["2024"])`, still above 2019. The light lines show that locations had very different rates, so the next plot checks how widely the rise was shared.
+The average changed little from 2017 to 2019. It went from `r sprintf("%.2f", rates["2019"])` deaths per 100,000 in 2019 to `r sprintf("%.2f", rates["2021"])` in 2021, an increase of about `r sprintf("%.0f%%", 100 * (rates["2021"] / rates["2019"] - 1))`. By 2024 it had fallen to `r sprintf("%.2f", rates["2024"])`, still above 2019. The average shows when rates rose and fell. The next plot shows how many locations were above their own 2019 rates.
 
 ```{r}
 #| label: fig-location-changes
-#| fig-cap: "Firearm mortality in 2021 and 2024 compared with 2019. Each point represents one state or D.C."
+#| fig-cap: "Change in firearm mortality from 2019. Each point represents one state or D.C."
+#| fig-height: 3.1
 baseline <- firemort |>
   filter(YEAR == 2019) |>
   select(Location, baseline = Death.Rate)
@@ -80,15 +88,22 @@ changes <- firemort |>
   left_join(baseline, by = "Location") |>
   mutate(change = round(Death.Rate - baseline, 1))
 
-ggplot(changes, aes(baseline, Death.Rate)) +
-  geom_abline(linetype = "dashed") +
-  geom_point(alpha = 0.65) +
-  facet_wrap(~ YEAR) +
-  coord_equal() +
-  labs(x = "2019 deaths per 100,000", y = "Deaths per 100,000")
+plot_changes <- changes |>
+  group_by(YEAR) |>
+  mutate(panel = paste0(YEAR, " minus 2019\n", sum(change > 0), " of ", n(), " higher")) |>
+  ungroup()
+
+ggplot(plot_changes, aes(change, 0)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point(position = position_jitter(width = 0, height = 0.2, seed = 260),
+             alpha = 0.7) +
+  facet_wrap(~ panel) +
+  scale_y_continuous(breaks = NULL) +
+  coord_cartesian(ylim = c(-0.35, 0.35)) +
+  labs(x = "Change in deaths per 100,000 from 2019", y = NULL)
 ```
 
-Points above the dashed line represent locations with a higher rate than in 2019. In 2021, `r sum(changes$YEAR == 2021 & changes$change > 0)` of the 51 locations were above their 2019 rate. In 2024, `r sum(changes$YEAR == 2024 & changes$change > 0)` still were. Mississippi, for example, rose from 24.2 to 33.9 deaths per 100,000 by 2021 and fell to 28.0 in 2024. The rise was widespread, although its size and the recovery varied by location. Because so many places saw a rise around the same time, the next step was to see what national studies found about those years.
+Points to the right of zero represent locations with a higher rate than in 2019. In 2021, `r sum(changes$YEAR == 2021 & changes$change > 0)` of the 51 locations were above their 2019 rate. In 2024, `r sum(changes$YEAR == 2024 & changes$change > 0)` still were. Mississippi, for example, rose from 24.2 to 33.9 deaths per 100,000 by 2021 and fell to 28.0 in 2024. The rise was widespread, although its size and the recovery varied by location. Because so many places saw a rise around the same time, the next step was to see what national studies found about those years.
 
 ## Firearm Mortality Around the Start of COVID-19
 
