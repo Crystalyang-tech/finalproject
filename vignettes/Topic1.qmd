@@ -234,7 +234,7 @@ The estimates for the 1990s (0.43) and 2010s (0.44) were close. The 95% interval
 
 Restrictive records outnumbered permissive records in each decade from 1980 to 2019 in the five law categories studied. Restrictive records rose from 40 in the 1980s to 542 in the 1990s, fell to 69 in the 2000s, and rose to 131 in the 2010s. Permissive counts varied much less, ranging from 10 to 32 per decade. In 1994 alone, there were 365 restrictive records and 7 permissive records. The restrictive share returned close to its pre-1994 level over the next five years.
 
-The 1994 spike coincided with the first Brady Act requirements. The database notes link specific handgun background-check and waiting-period records to the Act. The same federal dealer background-check rule appears in 51 records, one for each state and DC. That helps explain why the recorded count jumped. The analysis cannot tell how much of the total increase would have happened without the Act.
+The 1994 spike coincided with the first Brady Act requirements. The database notes link specific handgun background-check and waiting-period records to the Act. The same federal dealer background-check rule appears in 51 records, one for each state and DC. Together, the timing of the spike and the notes naming the Act support the hypothesis that part of the 1994 increase was linked to the Brady Act. The analysis cannot tell how much of the total increase would have happened without the Act.
 
 The comparison years were chosen after the spike was observed. The counts also depend on which laws the database includes and how it dates and labels them. Some groups had few records, and laws in different states can influence each other [@Clark2022; @Clark2024].
 
