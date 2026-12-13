@@ -186,9 +186,13 @@ The 51 federal background-check entries show how one rule can add a separate rec
 
 ## Statistical Analysis
 
+**Research hypothesis.** The increase in restrictive firearm law records in 1994 was associated with the start of the Brady Act's interim requirements.
+
+Two pieces of evidence address this idea. The counts show whether 1994 was unusual compared with the previous five years. The database notes show which handgun background-check and waiting-period records explicitly mention the Act.
+
 ### Was 1994 an Unusual Year?
 
-A two-sided Poisson test compares the 1994 count of restrictive records with the annual rate from 1989–1993. The null hypothesis is that the two rates were equal.
+A two-sided Poisson test compares the 1994 count of restrictive records with the annual rate from 1989–1993. For this test, the null hypothesis is that the two rates were equal.
 
 ```{r}
 before <- sum(gunleg_model$Restrictive[gunleg_model$Effective.Date.Year %in% 1989:1993])
