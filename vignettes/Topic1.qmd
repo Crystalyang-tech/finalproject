@@ -1,57 +1,7 @@
 ---
 title: "Changes in Firearm Legislation Around the Brady Act"
 author: Crystal Yang
-format:
-  html:
-    fig-cap-location: top
-    tbl-cap-location: top
-    anchor-sections: false
-    include-in-header:
-      text: |
-        <style>
-          #quarto-document-content {
-            font: 12pt/2 "Times New Roman", serif;
-          }
-          #title-block-header, #quarto-document-content h2 {
-            text-align: center;
-          }
-          #quarto-document-content h1, #quarto-document-content h2 {
-            font-size: 1em;
-            font-weight: bold;
-            line-height: inherit;
-            border: 0;
-            padding: 0;
-          }
-          #quarto-document-content h2, #quarto-document-content p {
-            margin: 0;
-          }
-          #title-block-header .quarto-title-meta {
-            display: block;
-          }
-          #title-block-header .quarto-title-meta-heading {
-            display: none;
-          }
-          #quarto-document-content > p, #quarto-document-content section > p {
-            text-indent: 0.5in;
-          }
-          #quarto-document-content .quarto-float-caption {
-            color: inherit;
-            font-size: 1em;
-            font-weight: bold;
-            text-align: left;
-          }
-          .quarto-float-caption em {
-            display: block;
-            font-weight: normal;
-          }
-          #refs .csl-entry {
-            line-height: 2;
-            margin: 0 0 0 0.5in;
-            text-indent: -0.5in;
-          }
-        </style>
-crossref:
-  title-delim: ""
+format: html
 editor: visual
 bibliography: refs.bib
 csl: apa.csl
@@ -64,11 +14,13 @@ execute:
   echo: false
 ---
 
+## Introduction
+
 When I first explored the RAND firearm law data, I noticed that restrictive records were especially common in the 1990s. I wanted to see which years and law classes accounted for that pattern, and whether the share of restrictive records stayed high after 1994.
 
 ## Data Preparation
 
-I used the project’s copy of the RAND State Firearm Law Database. RAND documents how the database was constructed and coded [@Hoch2026]. I ranked law classes by their total number of records in the full dataset. For the analysis of 1980–2019, I kept the five largest classes and used the effective year. Each row is a database record, and a single law can contribute multiple rows. I kept records coded Restrictive or Permissive and classified as Implement, Modify, or Repeal.
+I used the project’s copy of the RAND State Firearm Law Database, whose construction and coding are documented by @Hoch2026. I ranked law classes by their total number of records in the full dataset. For the analysis of 1980–2019, I kept the five largest classes and used the effective year. Each row is a database record, and a single law can contribute multiple rows. I kept records coded Restrictive or Permissive and classified as Implement, Modify, or Repeal.
 
 ```{r}
 #| include: false
@@ -112,7 +64,7 @@ The full dataset contains `r format(nrow(gunleg), big.mark = ",")` records. The 
 
 ```{r}
 #| label: fig-full
-#| fig-cap: "*Effect Distribution in the Five Largest Law Classes*"
+#| fig-cap: "Effect distribution in the five largest law classes in the full dataset."
 gunleg |>
   filter(Law.Class %in% top5$Law.Class) |>
   count(Law.Class, Effect) |>
@@ -122,11 +74,11 @@ gunleg |>
   labs(x = "Records", y = NULL)
 ```
 
-In @fig-full, minimum age was the largest class, with 378 records, followed by background checks with 265. Most records in these two classes were restrictive. Concealed carry had a different mix, with 117 permissive records out of 142. These differences made me want to check whether a particular year or mix of classes drove the 1990s pattern.
+Minimum age was the largest class, with 378 records, followed by background checks with 265. Most records in these two classes were restrictive. Concealed carry had a different mix, with 117 permissive records out of 142. These differences made me want to check whether a particular year or mix of classes drove the 1990s pattern.
 
 ```{r}
 #| label: fig-annual
-#| fig-cap: "*Annual Record Counts From 1980 to 2019*"
+#| fig-cap: "Annual record counts from 1980 to 2019. The dashed line marks 1994."
 annual <- gunleg_model |>
   count(Effective.Date.Year, Effect) |>
   complete(Effective.Date.Year = 1980:2019, Effect, fill = list(n = 0))
@@ -137,15 +89,15 @@ ggplot(annual, aes(Effective.Date.Year, n, fill = Effect)) +
   labs(x = "Effective year", y = "Records")
 ```
 
-As shown in @fig-annual, the 1990s accounted for 574 of the 865 records, including 542 restrictive records. The dashed line marks 1994. The highest count was 372 in 1994, up from 18 in 1993 and followed by 20 in 1995. There was a smaller rise to 76 records in 1998. The sharp peak in 1994 led me to look at the policy timeline and which classes contributed to it.
+The 1990s accounted for 574 of the 865 records, including 542 restrictive records. The highest count was 372 in 1994, up from 18 in 1993 and followed by 20 in 1995. There was a smaller rise to 76 records in 1998. The sharp peak in 1994 led me to look at the policy timeline and which classes contributed to it.
 
 ## Historical Context and Further Analysis
 
-Congress passed the Brady Handgun Violence Prevention Act in 1993, and its interim requirements took effect in 1994. @Smart2024 [pp. 163, 227] report that the interim provisions introduced background checks and waiting periods in 27 states and background checks alone in five more. I used the effective year to define three windows around initial implementation, so 1993 falls in the first window. I divided each window's count by its number of years to make the two five-year windows comparable with 1994.
+Congress passed the Brady Handgun Violence Prevention Act in 1993, and its interim requirements took effect in 1994. RAND reports that the interim provisions introduced background checks and waiting periods in 27 states and background checks alone in five more [@Smart2024, pp. 163, 227]. I used the effective year to define three windows around initial implementation, so 1993 falls in the first window. I divided each window's count by its number of years to make the two five-year windows comparable with 1994.
 
 ```{r}
 #| label: fig-class
-#| fig-cap: "*Average Annual Record Counts by Law Class Around Initial Brady Act Implementation*"
+#| fig-cap: "Average annual record counts by law class around initial Brady Act implementation."
 windows <- c("1989–1993", "1994", "1995–1999")
 brady_data <- gunleg_model |>
   filter(between(Effective.Date.Year, 1989, 1999)) |>
@@ -163,11 +115,11 @@ ggplot(by_class, aes(n / years, Law.Class, fill = Window)) +
   labs(x = "Records per year", y = NULL, fill = "Window")
 ```
 
-In @fig-class, background checks increased from 3.8 records per year before 1994 to 60 in 1994, then averaged 15 per year afterward. Minimum age (187) and firearm sales restrictions (103) together made up most of the 1994 records. The timing of the background-check increase fits the history, and the category mix makes it hard to attribute the full spike to the Act. I next checked whether the spike in volume also came with a higher restrictive share.
+Background checks increased from 3.8 records per year before 1994 to 60 in 1994, then averaged 15 per year afterward. Minimum age (187) and firearm sales restrictions (103) together made up most of the 1994 records. The timing of the background-check increase fits the history, and the category mix makes it hard to attribute the full spike to the Act. I next checked whether the spike in volume also came with a higher restrictive share.
 
 ```{r}
 #| label: fig-share
-#| fig-cap: "*Restrictive Shares and Pointwise 95% Wilson Intervals*"
+#| fig-cap: "Restrictive shares with pointwise 95% Wilson intervals under an independent-record binomial model."
 window_summary <- brady_data |>
   summarise(total = n(), restrictive = sum(Restrictive), .by = Window) |>
   arrange(Window) |>
@@ -184,11 +136,11 @@ ggplot(window_summary, aes(Window, proportion)) +
   labs(x = NULL, y = "Restrictive share")
 ```
 
-In @fig-share, the restrictive share was 87.9% before 1994, 98.1% in 1994, and 86.2% afterward. The 1994 interval was 96.2%–99.1%. The surrounding windows had similar observed shares. These intervals describe uncertainty under an independent-record binomial model. Records from the same state or law can move together, so the intervals may be too narrow and do not capture missing laws or coding errors.
+The restrictive share was 87.9% before 1994, 98.1% in 1994, and 86.2% afterward. The 1994 interval was 96.2%–99.1%. The surrounding windows had similar observed shares. These intervals describe uncertainty under an independent-record binomial model. Records from the same state or law can move together, so the intervals may be too narrow and do not capture missing laws or coding errors.
 
 ```{r}
 #| label: tbl-windows
-#| tbl-cap: "*Record Counts and Change Types Around 1994*"
+#| tbl-cap: "Record counts and change types around 1994."
 window_types <- brady_data |>
   count(Window, Type.of.Change) |>
   complete(Window, Type.of.Change, fill = list(n = 0)) |>
@@ -203,7 +155,7 @@ window_summary |>
   kable(digits = 1)
 ```
 
-As shown in @tbl-windows, implementations accounted for 349 of 372 records in 1994. In 1995–1999, modifications outnumbered implementations, 74 to 51. That shift motivated me to include change type in the regression.
+Implementations accounted for 349 of 372 records in 1994. In 1995–1999, modifications outnumbered implementations, 74 to 51. That shift motivated me to include change type in the regression.
 
 ## Statistical Modeling
 
@@ -211,7 +163,7 @@ I used one logistic regression to describe how the odds of a record being restri
 
 ```{r}
 #| label: tbl-odds
-#| tbl-cap: "*Adjusted Odds of a Restrictive Record by Decade Relative to the 1980s*"
+#| tbl-cap: "Adjusted odds of a restrictive record by decade, relative to the 1980s."
 model <- glm(Restrictive ~ Law.Class + Period + Type.of.Change,
              family = binomial, data = gunleg_model)
 period_odds <- exp(coef(model)[c("Period1990", "Period2000", "Period2010")])
@@ -221,7 +173,7 @@ kable(data.frame(Decade = c("1990s", "2000s", "2010s"),
       digits = 2)
 ```
 
-In @tbl-odds, for records in the same law class and with the same change type, the estimated odds of a restrictive record in the 1990s were 0.43 times those in the 1980s. This conditional comparison can differ from the raw shares because the mix of classes and change types varies by decade. Some combinations had few records, and records from the same state may be related, so I treat the odds ratios as descriptive estimates.
+For records in the same law class and with the same change type, the estimated odds of a restrictive record in the 1990s were 0.43 times those in the 1980s. This conditional comparison can differ from the raw shares because the mix of classes and change types varies by decade. Some combinations had few records, and records from the same state may be related, so I treat the odds ratios as descriptive estimates.
 
 ## Discussion and Limitations
 
@@ -229,7 +181,7 @@ The 1994 peak stands out in both volume and restrictive share. The share fell ba
 
 I chose the five most common classes and explored the windows after looking at the data. The results depend on the database's coverage, effective dates, and coding decisions. Shared federal policy and policy diffusion can connect different states [@Clark2022; @Clark2024]. Without a comparison group, I cannot estimate how much of the 1994 peak was caused by the Brady Act.
 
-**AI disclosure.** I used ChatGPT to help organize the structure, revise the grammar, and check the R code.
+**AI Use.** I used ChatGPT to help organize the structure, revise the grammar, and check the R code.
 
 ## References
 
