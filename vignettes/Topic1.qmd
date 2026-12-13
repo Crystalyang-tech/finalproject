@@ -16,11 +16,11 @@ execute:
 
 ## Introduction
 
-When I first explored the RAND firearm law data, I noticed that restrictive records were especially common in the 1990s. I wanted to see which years and law classes accounted for that pattern, and whether the share of restrictive records stayed high after 1994.
+I noticed that the RAND database had a lot of restrictive firearm law records in the 1990s. I wanted to find out which years and types of laws accounted for that pattern. I then asked whether the number of restrictive records in 1994 was unusually high compared with the five years before it, and how the timing fit with the Brady Act.
 
 ## Data Preparation
 
-I used the project’s copy of the RAND State Firearm Law Database, whose construction and coding are documented by @Hoch2026. I ranked law classes by their total number of records in the full dataset. For the analysis of 1980–2019, I kept the five largest classes and used the effective year. Each row is a database record, and a single law can contribute multiple rows. I kept records coded Restrictive or Permissive and classified as Implement, Modify, or Repeal.
+I used the RAND State Firearm Law Database [@Hoch2026]. I first found the five categories with the most records in the full database. Then I looked at records in those categories that took effect from 1980 to 2019. A single law can appear in more than one row, so I count records throughout. I kept rows labeled restrictive or permissive that introduced, changed, or repealed a law.
 
 ```{r}
 #| include: false
@@ -58,7 +58,7 @@ excluded <- study_window |>
              Type.of.Change %in% c("Implement", "Modify", "Repeal")))
 ```
 
-The full dataset contains `r format(nrow(gunleg), big.mark = ",")` records. The analysis uses `r nrow(gunleg_model)` records from the five selected classes in 1980–2019. Within these classes and years, the change-type filter dropped `r nrow(excluded)` permissive records coded “See note.”
+The database has `r format(nrow(gunleg), big.mark = ",")` records. I used `r nrow(gunleg_model)` in the analysis. The change-type filter excluded `r nrow(excluded)` permissive records marked “See note.”
 
 ## Exploratory Analysis
 
@@ -74,7 +74,7 @@ gunleg |>
   labs(x = "Records", y = NULL)
 ```
 
-Minimum age was the largest class, with 378 records, followed by background checks with 265. Most records in these two classes were restrictive. Concealed carry had a different mix, with 117 permissive records out of 142. These differences made me want to check whether a particular year or mix of classes drove the 1990s pattern.
+Minimum-age laws had the most records (378), followed by background checks (265). Most records in both categories were restrictive. Concealed carry looked different: 117 of its 142 records were permissive. Since the categories had different mixes, I looked at how the records were spread across years.
 
 ```{r}
 #| label: fig-annual
@@ -89,11 +89,11 @@ ggplot(annual, aes(Effective.Date.Year, n, fill = Effect)) +
   labs(x = "Effective year", y = "Records")
 ```
 
-The 1990s accounted for 574 of the 865 records, including 542 restrictive records. The highest count was 372 in 1994, up from 18 in 1993 and followed by 20 in 1995. There was a smaller rise to 76 records in 1998. The sharp peak in 1994 led me to look at the policy timeline and which classes contributed to it.
+Of the 865 records, 574 came from the 1990s. Of those, 542 were restrictive. The biggest jump was from 18 records in 1993 to 372 in 1994. The count dropped to 20 in 1995 and rose again to 76 in 1998. I looked more closely at 1994 to see which categories made up the peak.
 
 ## Historical Context and Further Analysis
 
-Congress passed the Brady Handgun Violence Prevention Act in 1993, and its interim requirements took effect in 1994. RAND reports that the interim provisions introduced background checks and waiting periods in 27 states and background checks alone in five more [@Smart2024, pp. 163, 227]. I used the effective year to define three windows around initial implementation, so 1993 falls in the first window. I divided each window's count by its number of years to make the two five-year windows comparable with 1994.
+Congress passed the Brady Act in 1993, and its first requirements took effect in 1994. RAND reports that 27 states added both background checks and waiting periods. Five more added background checks alone [@Smart2024, pp. 163, 227]. I compared 1989–1993, 1994, and 1995–1999. For the two five-year groups, I used records per year so I could compare them directly with 1994.
 
 ```{r}
 #| label: fig-class
@@ -115,7 +115,7 @@ ggplot(by_class, aes(n / years, Law.Class, fill = Window)) +
   labs(x = "Records per year", y = NULL, fill = "Window")
 ```
 
-Background checks increased from 3.8 records per year before 1994 to 60 in 1994, then averaged 15 per year afterward. Minimum age (187) and firearm sales restrictions (103) together made up most of the 1994 records. The timing of the background-check increase fits the history, and the category mix makes it hard to attribute the full spike to the Act. I next checked whether the spike in volume also came with a higher restrictive share.
+Background checks went from about 4 records per year before 1994 to 60 in 1994, then averaged 15 per year from 1995 to 1999. Minimum-age laws (187 records) and sales restrictions (103) made up most of the 1994 peak. The increase in background-check records fits the timing of the Brady Act. The graph also shows why it would be hard to link the whole jump to that one law.
 
 ```{r}
 #| label: fig-share
@@ -136,7 +136,7 @@ ggplot(window_summary, aes(Window, proportion)) +
   labs(x = NULL, y = "Restrictive share")
 ```
 
-The restrictive share was 87.9% before 1994, 98.1% in 1994, and 86.2% afterward. The 1994 interval was 96.2%–99.1%. The surrounding windows had similar observed shares. These intervals describe uncertainty under an independent-record binomial model. Records from the same state or law can move together, so the intervals may be too narrow and do not capture missing laws or coding errors.
+About 88% of records were restrictive before 1994, compared with 98% in 1994 and 86% afterward. The 95% confidence interval for 1994 was about 96% to 99%. The calculation treats each record as independent. Several records can come from the same law or state, so the actual uncertainty may be greater.
 
 ```{r}
 #| label: tbl-windows
@@ -155,31 +155,76 @@ window_summary |>
   kable(digits = 1)
 ```
 
-Implementations accounted for 349 of 372 records in 1994. In 1995–1999, modifications outnumbered implementations, 74 to 51. That shift motivated me to include change type in the regression.
+In 1994, 349 of 372 records were for new rules taking effect. From 1995 to 1999, there were more changes to existing rules (74) than new rules taking effect (51). This difference is why I included change type in the regression.
 
-## Statistical Modeling
+```{r}
+#| include: false
+handgun_1994 <- gunleg |>
+  filter(Effective.Date.Year == 1994,
+         Handguns.or.Long.Guns %in% c("handgun", "handgun and long gun"),
+         Law.Class %in% c("background checks", "waiting period")) |>
+  mutate(Mentions.Brady = grepl("Brady", Additional.Context.and.Notes, ignore.case = TRUE))
 
-I used one logistic regression to describe how the odds of a record being restrictive varied by decade, comparing records with the same law class and change type. The 1980s are the reference decade.
+checks <- filter(handgun_1994, Law.Class == "background checks")
+waits <- filter(handgun_1994, Law.Class == "waiting period")
+federal_checks <- filter(checks, Mentions.Brady,
+                         Law.Class.Subtype == "sales from dealer : federal")
+```
+
+I also checked the original database notes for 1994 records about background checks and waiting periods that covered handguns, including records that covered both handguns and long guns. Waiting periods were outside the five categories used in the main analysis, so I went back to the full database for this check.
+
+- **Background checks:** `r sum(checks$Mentions.Brady)` of `r nrow(checks)` records mention Brady. Of those, `r nrow(federal_checks)` are entries for the same federal dealer background-check rule across the 50 states and DC. The other is an Arizona state entry whose note also mentions Brady.
+- **Waiting periods:** `r sum(waits$Mentions.Brady)` of `r nrow(waits)` records mention Brady. That includes permissive records from Arizona and Idaho, where the notes say the interim federal waiting period stopped applying after the states introduced instant checks. The other five waiting-period entries cite the same federal section as the restrictive waiting-period entries, but their notes do not name Brady.
+
+These notes give a direct link between many of the background-check and waiting-period records and the Brady Act. They also show why the 1994 bar can be so tall: the database can list the same federal rule once for each jurisdiction.
+
+## Statistical Analysis
+
+### Was 1994 an Unusual Year?
+
+I used a two-sided Poisson test to ask whether the yearly rate of restrictive records in 1994 was higher or lower than in 1989–1993. The null hypothesis was that the yearly rates were the same. The test compares one year with a five-year baseline.
+
+```{r}
+before <- sum(gunleg_model$Restrictive[gunleg_model$Effective.Date.Year %in% 1989:1993])
+during <- sum(gunleg_model$Restrictive[gunleg_model$Effective.Date.Year == 1994])
+after <- sum(gunleg_model$Restrictive[gunleg_model$Effective.Date.Year %in% 1995:1999])
+
+rate_test <- poisson.test(c(during, before), T = c(1, 5), alternative = "two.sided")
+```
+
+There were `r during` restrictive records in 1994, compared with `r before / 5` per year in 1989–1993. The 1994 rate was **`r round(unname(rate_test$estimate), 1)` times** the baseline rate (95% CI `r sprintf("%.1f–%.1f", rate_test$conf.int[1], rate_test$conf.int[2])`, two-sided *p* = `r sprintf("%.2e", rate_test$p.value)`). I rejected the equal-rate hypothesis at the 0.05 level. Under the Poisson model, the yearly rate was higher in 1994 than in 1989–1993. From 1995 to 1999, the average fell to `r after / 5` restrictive records per year.
+
+The whole 95% interval is above 1, so the Poisson model points to a higher rate in 1994. The range from about 18 to 29 times the baseline shows that the size of the increase is still uncertain. The interval assumes a steady baseline rate and independent records. When one law appears in several rows, the interval may be too narrow. I also chose 1994 after seeing the spike, so this is an exploratory result.
+
+The very small p-value tells us that a gap this large would be unusual if both periods had the same rate under the model. The test compares two time periods. Other laws and changes in how records were counted could also contribute to the gap. We do not know what the 1994 count would have been without the Brady Act, so the test cannot tell us how much of the increase the Act caused.
+
+### How Did the Decades Compare?
+
+I used logistic regression to compare records in the same law category and with the same kind of change. The table compares each decade with the 1980s. An odds ratio below 1 means the model estimates lower odds of a record being restrictive.
 
 ```{r}
 #| label: tbl-odds
 #| tbl-cap: "Adjusted odds of a restrictive record by decade, relative to the 1980s."
 model <- glm(Restrictive ~ Law.Class + Period + Type.of.Change,
              family = binomial, data = gunleg_model)
-period_odds <- exp(coef(model)[c("Period1990", "Period2000", "Period2010")])
+terms <- c("Period1990", "Period2000", "Period2010")
+beta <- coef(model)[terms]
+margin <- 1.96 * sqrt(diag(vcov(model))[terms])
 
-kable(data.frame(Decade = c("1990s", "2000s", "2010s"),
-                 `Adjusted odds ratio` = unname(period_odds)),
-      digits = 2)
+kable(tibble(
+  Decade = c("1990s", "2000s", "2010s"),
+  `Adjusted odds ratio` = exp(beta),
+  `95% CI` = sprintf("%.2f–%.2f", exp(beta - margin), exp(beta + margin))
+), digits = 2)
 ```
 
-For records in the same law class and with the same change type, the estimated odds of a restrictive record in the 1990s were 0.43 times those in the 1980s. This conditional comparison can differ from the raw shares because the mix of classes and change types varies by decade. Some combinations had few records, and records from the same state may be related, so I treat the odds ratios as descriptive estimates.
+The estimates for the 1990s (0.43) and 2010s (0.44) were close. The 95% intervals show how uncertain each estimate is. All three intervals are wide and include 1. In this table, 1 means the same odds as in the 1980s. The intervals are consistent with lower, similar, or higher odds than in the 1980s, even after comparing records in the same category and with the same kind of change. These intervals also assume independent records.
 
 ## Discussion and Limitations
 
-The 1994 peak stands out in both volume and restrictive share. The share fell back close to its pre-1994 level in the following five years, even though there were more records per year. The regression summarizes decade-level associations across 1980–2019.
+1994 stood out because there were many more records and nearly all of them were restrictive. In the next five years, the restrictive share was close to where it had been before 1994, even though there were still more records per year.
 
-I chose the five most common classes and explored the windows after looking at the data. The results depend on the database's coverage, effective dates, and coding decisions. Shared federal policy and policy diffusion can connect different states [@Clark2022; @Clark2024]. Without a comparison group, I cannot estimate how much of the 1994 peak was caused by the Brady Act.
+I chose the five biggest categories and picked the years to compare after looking at the data. The counts depend on which laws the database includes and how it dates and labels them. Some groups had few records, and laws in different states can influence each other [@Clark2022; @Clark2024]. The Poisson test shows how unusual the peak was under a same-rate model. The Brady Act gives a possible historical explanation, especially for the rise in background-check records. With this design, I cannot tell how much of the peak the Act caused.
 
 **AI Use.** I used ChatGPT to help organize the structure, revise the grammar, and check the R code.
 
