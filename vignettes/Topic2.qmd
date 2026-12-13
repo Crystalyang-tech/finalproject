@@ -16,9 +16,7 @@ execute:
 
 ## Introduction
 
-While reviewing the CDC firearm mortality data, I noticed that the average rate across states rose in 2020 and peaked in 2021. Rates then fell, but the downward trend left a question about where they ended up. Had rates returned to their 2019 levels by 2024, and how much did the pattern differ across states?
-
-**Research question.** How did age-adjusted firearm mortality rates change before, during, and following the initial COVID-19 pandemic period from 2014 to 2024, after accounting for differences across states and D.C.?
+While reviewing the CDC firearm mortality data, I noticed that the average rate across states rose in 2020 and peaked in 2021. It fell in the following years, but the average alone did not show how many places saw the same rise. The first step was to look at the yearly rates for each state and D.C.
 
 ## Data Preparation
 
@@ -90,23 +88,29 @@ ggplot(changes, aes(baseline, Death.Rate)) +
   labs(x = "2019 deaths per 100,000", y = "Deaths per 100,000")
 ```
 
-Points above the dashed line represent locations with a higher rate than in 2019. In 2021, `r sum(changes$YEAR == 2021 & changes$change > 0)` of the 51 locations were above their 2019 rate. In 2024, `r sum(changes$YEAR == 2024 & changes$change > 0)` still were. Mississippi, for example, rose from 24.2 to 33.9 deaths per 100,000 by 2021 and fell to 28.0 in 2024. The rise was widespread, although its size and the recovery varied by location.
+Points above the dashed line represent locations with a higher rate than in 2019. In 2021, `r sum(changes$YEAR == 2021 & changes$change > 0)` of the 51 locations were above their 2019 rate. In 2024, `r sum(changes$YEAR == 2024 & changes$change > 0)` still were. Mississippi, for example, rose from 24.2 to 33.9 deaths per 100,000 by 2021 and fell to 28.0 in 2024. The rise was widespread, although its size and the recovery varied by location. Because so many places saw a rise around the same time, the next step was to see what national studies found about those years.
 
 ## Firearm Mortality Around the Start of COVID-19
 
-The rise in 2020 occurred during the first year of the COVID-19 pandemic. In a national CDC study, the firearm homicide rate rose 34.6% from 2019 to 2020, while the firearm suicide rate changed little overall. The authors suggested that economic and social stress and disruptions to health and social services might have played a role [@Kegler2022].
+The national studies pointed to the first years of the COVID-19 pandemic. In a national CDC study, the firearm homicide rate rose 34.6% from 2019 to 2020, while the firearm suicide rate changed little overall. The authors suggested that economic and social stress and disruptions to health and social services might have played a role [@Kegler2022].
 
 A separate study compared firearm deaths from April 2020 through December 2021 with the number expected from earlier trends. It found 14.7% more firearm deaths than expected, with firearm homicide accounting for most of the difference [@Lundstrom2023]. The timing is important, though. Weekly death records show that firearm homicide was already rising by October 2019, before the U.S. declared a COVID-19 emergency [@DegliEsposti2025]. The early pandemic may have contributed to a rise that was already underway.
 
 The later decline also fits the national timeline. The national firearm homicide rate fell from 2021 to 2023, while firearm suicide rates changed little over those years [@Curtin2025]. Earlier studies also found differences across states and population groups [@Goldstick2019; @Rees2022]. The rates in this report combine all types of firearm deaths, so the national studies give context for the rise and decline. They cannot tell us which types of deaths drove the change in each state.
 
-The annual plot suggests three periods worth comparing: 2014–2019 before the pandemic, 2020–2021 during its initial years, and 2022–2024 afterward. A single straight line would average over both the rise and the decline. The model estimates each year separately so the rise and decline can be compared directly.
+These studies gave a reason to look at 2020 and 2021 separately and to check whether the decline brought rates back to their earlier levels.
+
+**Research question.** How did age-adjusted firearm mortality rates change before, during, and following the initial COVID-19 pandemic period from 2014 to 2024, after accounting for differences across states and D.C.?
+
+The analysis uses 2014–2019 as the period before the pandemic, 2020–2021 as its initial years, and 2022–2024 as the years after that initial period. The key comparisons use 2019 as the last pre-pandemic year and 2021 as the observed peak.
 
 ## Statistical Analysis
 
 ### How Large Were the Changes?
 
-The same 51 locations appear every year. One mixed-effects regression estimates a separate rate for each year while letting each location have its own starting rate and overall trend. It also allows the amount of unexplained variation to differ with the fitted rate.
+**Research hypothesis.** Firearm mortality was higher in the first two years of the pandemic than in 2019.
+
+The graph shows a rise followed by a decline, so the regression treats each year separately. The same 51 locations appear every year. One mixed-effects regression estimates a separate rate for each year while letting each location have its own starting rate and overall trend. It also allows the amount of unexplained variation to differ with the fitted rate.
 
 The table compares years within the same set of locations. A positive difference means that the estimated rate was higher in the later year. The 95% confidence intervals show how precisely the model estimates each difference.
 
@@ -141,9 +145,9 @@ The confidence intervals depend on how the model handles repeated observations. 
 
 ## Discussion and Limitations
 
-Firearm mortality rose early in the pandemic period and fell after 2021. By 2024, the rate was still above 2019 in 38 of the 51 locations. The model found the same pattern after accounting for different starting rates and trends across locations. The decline was uneven, and the average had yet to return to its 2019 level.
+Firearm mortality rose early in the pandemic period and fell after 2021. By 2024, the rate was still above 2019 in 38 of the 51 locations. The regression found higher rates in both 2020 and 2021 than in 2019, even after accounting for differences across locations. The decline after 2021 was uneven. In 2024, the estimated rate was still 1.48 deaths per 100,000 above 2019 (95% CI 0.99 to 1.98).
 
-The timing makes the pandemic an important part of the explanation to consider. The national firearm homicide trend was already rising before 2020, and the state data do not track changes such as unemployment, access to services, or firearm purchases. The analysis cannot tell how much the pandemic contributed. The rates also combine deaths from different causes. A separate analysis of homicide and suicide would be needed to see which contributed most. Rates in smaller states can be less precise, and the analysis gives each state and D.C. equal weight in the descriptive averages.
+The rise lines up with the early pandemic years and with the increases reported in national studies. Firearm homicide had already started rising nationally before 2020. The model compares years, and the state data do not track possible contributors such as unemployment, access to services, or firearm purchases. The analysis cannot tell how much the pandemic contributed. The rates also combine deaths from different causes. A separate analysis of homicide and suicide would be needed to see which contributed most. Rates in smaller states can be less precise, and the analysis gives each state and D.C. equal weight in the descriptive averages.
 
 **AI Use.** I used ChatGPT to help organize the write-up, revise the wording, and check the R code.
 
