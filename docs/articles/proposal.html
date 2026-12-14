@@ -71,45 +71,47 @@
 2026</strong></p>
 <section class="level2"><h2 id="project-overview">Project overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
 </h2>
-<p>I noticed two changes in U.S. firearm data that I wanted to
-understand. Restrictive firearm law records spiked in 1994, and average
-firearm mortality rose in 2020 and peaked in 2021. Each analysis starts
-with the yearly pattern, uses historical context to choose comparisons,
-and then measures the change.</p>
+<p>While exploring two U.S. firearm datasets, I noticed an increase in
+restrictive law records around 1994 and a rise in average firearm
+mortality in the early 2020s. These patterns made me wonder which types
+of rules contributed to the increase in records and how widely the
+mortality change was shared across states. I plan to investigate each
+question separately.</p>
 </section><section class="level2"><h2 id="topic-1-firearm-legislation-around-the-brady-act">Topic 1 — Firearm legislation around the Brady Act<a class="anchor" aria-label="anchor" href="#topic-1-firearm-legislation-around-the-brady-act"></a>
 </h2>
 <p><strong>Research question.</strong> How did restrictive and
 permissive firearm law records change from 1980 to 2019, especially
 around the first Brady Act requirements in 1994?</p>
-<p>I use 865 RAND records from the five most common law categories <span class="citation" data-cites="Hoch2026">(Hoch et al., 2026)</span>. I
-compare 1994 with the five years on either side by law category,
-restrictive share, and type of change. I also check handgun
-background-check and waiting-period records for mentions of the Brady
-Act <span class="citation" data-cites="GAO1996Brady">(U.S. General
-Accounting Office, 1996)</span>. A Poisson test compares the 1994
-restrictive count with the 1989–1993 annual rate. A logistic regression
-compares decades while accounting for law category and type of
-change.</p>
-<p>The 365 restrictive records in 1994 were 22.8 times the earlier
-annual rate (95% CI 17.9–29.4). One federal background-check rule
-generated 51 entries. Because some entries share a rule and I chose 1994
-after seeing the spike, I treat the comparison as exploratory. <a href="Topic1.html">Read the full legislation analysis</a>.</p>
+<p>I will use the five most common law categories in the RAND database
+<span class="citation" data-cites="Hoch2026">(Hoch et al., 2026)</span>.
+I plan to plot annual counts and compare 1994 with the five years on
+either side by law category, restrictive share, and type of change. I
+will also review handgun background-check and waiting-period records for
+mentions of the Brady Act <span class="citation" data-cites="GAO1996Brady">(U.S. General Accounting Office,
+1996)</span>.</p>
+<p>A Poisson test will compare the 1994 restrictive count with the
+1989–1993 annual rate. A logistic regression will examine whether the
+odds of a record being restrictive differ across decades after
+accounting for law category and type of change. Several records can
+refer to the same rule, so I will interpret the counts as database
+entries and treat the comparison as exploratory. <a href="Topic1.html">Read the full legislation analysis</a>.</p>
 </section><section class="level2"><h2 id="topic-2-firearm-mortality-around-covid-19">Topic 2 — Firearm mortality around COVID-19<a class="anchor" aria-label="anchor" href="#topic-2-firearm-mortality-around-covid-19"></a>
 </h2>
 <p><strong>Research question.</strong> How did age-adjusted firearm
 mortality change from 2014 to 2024, before, during, and after the
 initial pandemic years?</p>
-<p>I use CDC data for all 50 states and D.C. <span class="citation" data-cites="NCHSFirearm2026">(National Center for Health Statistics,
-2026)</span>. I plot the annual average, weighting each location
-equally, and compare each location’s 2021 and 2024 rates with its 2019
-rate. A mixed-effects model lets each location have its own starting
-rate and trend. The model estimates a decline after 2021, with the 2024
-rate still 1.48 deaths per 100,000 above 2019 (95% CI 0.99–1.98).</p>
-<p>National research found that firearm homicide was already rising
-before 2020 <span class="citation" data-cites="DegliEsposti2025">(Degli
-Esposti et al., 2025)</span>. The state data pool all types of firearm
-deaths, which limits what I can say about the pandemic’s contribution.
-<a href="Topic2.html">Read the full mortality analysis</a>.</p>
+<p>I will use CDC data for all 50 states and D.C. <span class="citation" data-cites="NCHSFirearm2026">(National Center for Health Statistics,
+2026)</span>. I plan to plot the yearly average with equal weight for
+each location and compare each location’s 2021 and 2024 rates with its
+2019 rate. I will then fit a mixed-effects model that allows locations
+to have different starting rates and trends. I want to see how widely
+rates changed in the early pandemic years and whether they returned to
+their 2019 levels by 2024.</p>
+<p>National research suggests that firearm homicide trends were already
+changing before 2020 <span class="citation" data-cites="DegliEsposti2025">(Degli Esposti et al., 2025)</span>. The
+CDC rates combine deaths of all intents, so the analysis will focus on
+when and where overall rates changed. <a href="Topic2.html">Read the
+full mortality analysis</a>.</p>
 <p><a href="../reference/index.html#article-bibliographies">View the
 project bibliographies</a>.</p>
 </section><section class="level2"><h2 id="ai-use">AI use<a class="anchor" aria-label="anchor" href="#ai-use"></a>
