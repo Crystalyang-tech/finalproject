@@ -17,5 +17,5 @@ The first analysis uses RAND records from 1980 to 2019 to compare restrictive an
 ## Data and references
 
 - [Browse the Reference page](https://crystalyang-tech.github.io/finalproject/reference/index.html) for dataset documentation and both article bibliographies.
-- Legislation · [RAND State Firearm Law Database](https://www.rand.org/pubs/tools/TLA243-2-v4.html) · [Dataset documentation](https://crystalyang-tech.github.io/finalproject/reference/gunleg.html) · [Article references](https://crystalyang-tech.github.io/finalproject/articles/Topic1.html#references)
-- Mortality · [CDC Firearm Mortality](https://www.cdc.gov/nchs/state-stats/deaths/firearms.html) · [Dataset documentation](https://crystalyang-tech.github.io/finalproject/reference/cdcfiremort.html) · [Article references](https://crystalyang-tech.github.io/finalproject/articles/Topic2.html#references)
+- Legislation · [RAND State Firearm Law Database](https://www.rand.org/pubs/tools/TLA243-2-v4.html) · [Dataset documentation](https://crystalyang-tech.github.io/finalproject/reference/gunleg.html)
+- Mortality · [CDC Firearm Mortality](https://www.cdc.gov/nchs/state-stats/deaths/firearms.html) · [Dataset documentation](https://crystalyang-tech.github.io/finalproject/reference/cdcfiremort.html)

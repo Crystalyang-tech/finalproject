@@ -4,6 +4,8 @@ author: Crystal Yang
 format: html
 editor: visual
 bibliography: refs.bib
+suppress-bibliography: true
+link-citations: false
 csl: apa.csl
 vignette: |
   %\VignetteIndexEntry{Changes in Firearm Mortality Around the COVID-19 Pandemic}
@@ -166,7 +168,4 @@ The rise lines up with the early pandemic years and with the increases reported 
 
 **AI Use.** I used ChatGPT to help organize the write-up, revise the wording, and check the R code.
 
-## References
-
-::: {#refs}
-:::
+[View the article bibliography](../reference/index.html#article-bibliographies).
