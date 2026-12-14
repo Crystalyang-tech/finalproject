@@ -1,4 +1,32 @@
-url: https://github.com/vjcitn/bst260project-template
+url: https://crystalyang-tech.github.io/finalproject/
 template:
   bootstrap: 5
 
+home:
+  title: U.S. Firearm Laws and Mortality Over Time
+  description: A BST 260 project on U.S. firearm law records around the Brady Act and firearm mortality around COVID-19.
+
+navbar:
+  components:
+    articles:
+      text: Articles
+      menu:
+      - text: Final Project Proposal
+        href: articles/proposal.html
+      - text: Firearm Legislation Around the Brady Act
+        href: articles/Topic1.html
+      - text: Firearm Mortality Around COVID-19
+        href: articles/Topic2.html
+
+reference:
+- title: Datasets used in the analyses
+  desc: >
+    See the bibliographies for the [firearm legislation analysis](../articles/Topic1.html#references)
+    and the [firearm mortality analysis](../articles/Topic2.html#references).
+  contents:
+  - gunleg
+  - cdcfiremort
+- title: Other datasets in the package
+  contents:
+  - cdcmurd
+  - waterborne

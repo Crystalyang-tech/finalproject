@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>project code and narrative • finalproject</title>
+<title>U.S. Firearm Laws and Mortality Over Time • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="project code and narrative">
-<meta name="description" content="Provides public health datasets for the BST 260 final project. Includes data on waterborne illness, homicide, firearm mortality, and firearm legislation. Supports exploratory analyses and project documentation through a package website.">
-<meta property="og:description" content="Provides public health datasets for the BST 260 final project. Includes data on waterborne illness, homicide, firearm mortality, and firearm legislation. Supports exploratory analyses and project documentation through a package website.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="U.S. Firearm Laws and Mortality Over Time">
+<meta name="description" content="A BST 260 project on U.S. firearm law records around the Brady Act and firearm mortality around COVID-19.">
+<meta property="og:description" content="A BST 260 project on U.S. firearm law records around the Brady Act and firearm mortality around COVID-19.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -36,8 +36,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/proposal.html">Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="articles/Topic1.html">Topic1</a></li>
-    <li><a class="dropdown-item" href="articles/Topic2.html">Topic2</a></li>
+    <li><a class="dropdown-item" href="articles/Topic1.html">Firearm Legislation Around the Brady Act</a></li>
+    <li><a class="dropdown-item" href="articles/Topic2.html">Firearm Mortality Around COVID-19</a></li>
   </ul>
 </li>
       </ul>
@@ -54,12 +54,31 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
+<div class="page-header"><h1 id="us-firearm-laws-and-mortality-over-time">U.S. Firearm Laws and Mortality Over Time<a class="anchor" aria-label="anchor" href="#us-firearm-laws-and-mortality-over-time"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p>Welcome to my BST 260 final project! I started with two patterns in U.S. firearm data. The number of restrictive firearm law records jumped in 1994, when the first Brady Act requirements took effect. The average firearm death rate across states and Washington, D.C., rose in 2020 and peaked in 2021. I wanted to understand what was behind each pattern and how long the changes lasted.</p>
+<p>The first analysis uses RAND records from 1980 to 2019 to compare restrictive and permissive entries and see which kinds of rules contributed to the 1994 spike. The second uses CDC age-adjusted firearm mortality rates from 2014 to 2024 to compare years before, during, and after the early COVID-19 pandemic, accounting for differences across states and D.C. Both analyses use the historical context to interpret changes over time.</p>
+<div class="section level2">
+<h2 id="explore-the-project">Explore the project<a class="anchor" aria-label="anchor" href="#explore-the-project"></a>
+</h2>
+<ul>
+<li><a href="https://crystalyang-tech.github.io/finalproject/articles/proposal.html">Read the project proposal</a></li>
+<li><a href="https://crystalyang-tech.github.io/finalproject/articles/Topic1.html">Explore firearm legislation around the Brady Act</a></li>
+<li><a href="https://crystalyang-tech.github.io/finalproject/articles/Topic2.html">Explore firearm mortality around the COVID-19 pandemic</a></li>
+</ul>
+<p><a href="https://crystalyang-tech.github.io/finalproject/articles/Topic1.html#exploratory-analysis"><img src="https://raw.githubusercontent.com/Crystalyang-tech/finalproject/main/docs/articles/Topic1_files/figure-html/fig-annual-1.png" alt="Annual counts of restrictive and permissive firearm law records, with a sharp spike in restrictive records in 1994."></a></p>
+<p><a href="https://crystalyang-tech.github.io/finalproject/articles/Topic2.html#exploratory-analysis"><img src="https://raw.githubusercontent.com/Crystalyang-tech/finalproject/main/docs/articles/Topic2_files/figure-html/fig-yearly-mortality-1.png" alt="Average age-adjusted firearm mortality across the 50 states and D.C., 2014–2024, peaking in 2021."></a></p>
+</div>
+<div class="section level2">
+<h2 id="data-and-references">Data and references<a class="anchor" aria-label="anchor" href="#data-and-references"></a>
+</h2>
+<ul>
+<li>Legislation · <a href="https://www.rand.org/pubs/tools/TLA243-2-v4.html" class="external-link">RAND State Firearm Law Database</a> · <a href="https://crystalyang-tech.github.io/finalproject/reference/gunleg.html">Dataset documentation</a> · <a href="https://crystalyang-tech.github.io/finalproject/articles/Topic1.html#references">Article references</a>
+</li>
+<li>Mortality · <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">CDC Firearm Mortality</a> · <a href="https://crystalyang-tech.github.io/finalproject/reference/cdcfiremort.html">Dataset documentation</a> · <a href="https://crystalyang-tech.github.io/finalproject/articles/Topic2.html#references">Article references</a>
+</li>
+</ul>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
