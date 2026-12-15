@@ -1,7 +1,9 @@
 ---
 title: "Changes in Firearm Mortality Around the COVID-19 Pandemic"
 author: Crystal Yang
-format: html
+format:
+  html:
+    code-fold: true
 editor: visual
 bibliography: refs.bib
 suppress-bibliography: true
@@ -13,8 +15,12 @@ vignette: |
   %\VignetteEncoding{UTF-8}
 execute:
   message: false
-  echo: false
+  echo: true
 ---
+
+## Abstract
+
+Average firearm mortality rose in 2020 and 2021, then began to fall. I wanted to know how widespread the rise was and whether rates had returned to their 2019 levels by 2024. I compared annual age-adjusted rates from the CDC for all 50 states and Washington, D.C., from 2014 to 2024. A mixed-effects model allowed each location to have its own starting rate and trend. The estimated rate rose by 2.34 deaths per 100,000 from 2019 to 2021. By 2024, it was still 1.48 deaths per 100,000 above 2019 (approximate 95% CI 0.99–1.98). Rates remained above their 2019 levels in 38 of 51 locations. The rise coincided with the early COVID-19 pandemic, but these comparisons cannot establish its cause.
 
 ## Introduction
 
@@ -25,7 +31,7 @@ While reviewing the CDC firearm mortality data, I noticed that the average rate 
 The analysis uses the `cdcfiremort` data from CDC's *Stats of the States* [@NCHSFirearm2026]. Each row gives the age-adjusted firearm mortality rate per 100,000 people for one state or Washington, D.C., in one year. The rates cover firearm deaths of all intents, including homicide and suicide.
 
 ```{r}
-#| include: false
+#| output: false
 library(dplyr)
 library(ggplot2)
 library(knitr)

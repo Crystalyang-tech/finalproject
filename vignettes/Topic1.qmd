@@ -1,7 +1,9 @@
 ---
 title: "Changes in Firearm Legislation Around the Brady Act"
 author: Crystal Yang
-format: html
+format:
+  html:
+    code-fold: true
 editor: visual
 bibliography: refs.bib
 suppress-bibliography: true
@@ -13,8 +15,12 @@ vignette: |
   %\VignetteEncoding{UTF-8}
 execute:
   message: false
-  echo: false
+  echo: true
 ---
+
+## Abstract
+
+The RAND database showed an unusually large number of restrictive firearm law records in the 1990s. I wanted to know whether the increase lasted throughout the decade and how it lined up with the start of the Brady Act. I compared restrictive and permissive records by year and law category from 1980 to 2019. In 1994, 365 of 372 records were restrictive, compared with an average of 16 restrictive records per year in 1989–1993. An exploratory Poisson test gave a rate ratio of 22.8 (95% CI 17.9–29.4). The interval may be too narrow because one law can appear in many records. Some entries mention the Brady Act directly, but the data cannot tell us how much of the increase it caused.
 
 ## Introduction
 
@@ -25,7 +31,7 @@ While reviewing the RAND firearm law data, I noticed that restrictive records we
 The analysis uses the RAND State Firearm Law Database [@Hoch2026]. It covers the five most common law categories in the database and includes records that took effect from 1980 to 2019. A single law can appear in several rows, so the totals refer to records. The analysis includes records coded as restrictive or permissive that introduced, modified, or repealed a rule.
 
 ```{r}
-#| include: false
+#| output: false
 library(dplyr)
 library(ggplot2)
 library(tidyr)
@@ -168,7 +174,7 @@ window_summary |>
 New rules accounted for 349 of the 372 records in 1994. From 1995 to 1999, modifications were more common than new rules (74 compared with 51). With so many new-rule records in 1994, the notes provide a way to check which handgun entries mention the Brady Act.
 
 ```{r}
-#| include: false
+#| output: false
 handgun_1994 <- gunleg |>
   filter(Effective.Date.Year == 1994,
          Handguns.or.Long.Guns %in% c("handgun", "handgun and long gun"),
